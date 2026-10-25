@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>10</order>
+        <role display_value="x_2141969_aegisl_0.admin" name="x_2141969_aegisl_0.admin">4bb8ecd7930c13101293fd18dd03d6b1</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-25 14:41:41</sys_created_on>
+        <sys_id>0fb8ecd7930c13101293fd18dd03d6b6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>4bb8ecd7930c13101293fd18dd03d6b1</sys_name>
+        <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name>sys_embedded_help_role_0fb8ecd7930c13101293fd18dd03d6b6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-25 14:41:41</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>
