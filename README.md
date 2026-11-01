@@ -54,6 +54,7 @@ The latest end-to-end execution completed, although its existing-Problem branch 
 
 This is a portfolio implementation developed in a ServiceNow Personal Developer Instance using controlled demonstration data. It is not presented as a production deployment.
 ## Technical Architecture
+[View AegisLoop Architecture Diagram](docs/ARCHITECTURE.md)
 
 AegisLoop is implemented as a scoped application within ServiceNow.
 
