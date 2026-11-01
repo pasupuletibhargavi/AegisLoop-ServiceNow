@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="" section_id="dd6fe03c931013101293fd18dd03d6d8" sys_domain="global" table="x_2141969_aegisl_0_business_impact_assessment" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>005c3434939013101293fd18dd03d610</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>problem</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>cc5c3434939013101293fd18dd03d611</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>885c3434939013101293fd18dd03d612</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>business_service</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>445c3434939013101293fd18dd03d613</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>005c3434939013101293fd18dd03d614</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>impact_level</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>d85c3434939013101293fd18dd03d614</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>945c3434939013101293fd18dd03d615</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>estimated_downtime_hours</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>505c3434939013101293fd18dd03d616</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>service_criticality</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>1c5c3434939013101293fd18dd03d616</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>estimated_downtime_cost</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>d45c3434939013101293fd18dd03d617</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>d45c3434939013101293fd18dd03d63d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>downtime_cost_per_hour</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>905c3434939013101293fd18dd03d63e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>users_affected</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>5c5c3434939013101293fd18dd03d63e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>impact_score</element>
+            <position>13</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>185c3434939013101293fd18dd03d63f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>14</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:58:07</sys_created_on>
+            <sys_id>d05c3434939013101293fd18dd03d640</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2141969_aegisl_0_business_impact_assessment" sys_domain="global" view="Default view">dd6fe03c931013101293fd18dd03d6d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:58:07</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption/>
+            <header>false</header>
+            <name>x_2141969_aegisl_0_business_impact_assessment</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:01:40</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>dd6fe03c931013101293fd18dd03d6d8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2141969_aegisl_0_business_impact_assessment</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+            <sys_update_name>sys_ui_section_dd6fe03c931013101293fd18dd03d6d8</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:01:40</sys_updated_on>
+            <sys_user/>
+            <title>true</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

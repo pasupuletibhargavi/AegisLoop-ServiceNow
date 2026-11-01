@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_widget">
+    <par_dashboard_widget action="DELETE">
+        <canvas display_value="">f693baf493dc13101293fd18dd03d6e1</canvas>
+        <component display_value="Vertical bar">23051643b7e03010097cb81cde11a910</component>
+        <component_props>{"configVersion":"23.0.0-ci-SNAPSHOT","chartVariation":"stacked","yAxisPosition":"bottom","yAxisShowGrid":true,"xAxisWrapLabels":false,"xAxisMaxLabelSize":100,"showClosestSeriesOnHover":true,"xAxisTruncationType":"end","yAxisStyle":"clean","showLegend":true,"showLegendValue":false,"legendPosition":"bottom","legendHorizontalAlignment":"center","legendExpandToFit":false,"showDataLabels":false,"dataLabelPosition":"middle","showStackedValues":"none","showOverlappingLabels":false,"showPercentageOfTotalInTooltip":true,"yAxisHidden":false,"xAxisHidden":false,"colorConfig":{"type":"default"},"newReporting":false,"enableAddZerosAtApi":true,"additionalGroupByConfig":[],"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"label":"Incident","sourceType":"table","tableOrViewName":"incident","filterQuery":"short_descriptionSTARTSWITHAL-DEMO","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGVpbmNpZGVudDE3OTMzNzg2Mzk5ODE=","dataCategories":["trend","group","simple"]}],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"lineClamp":1,"headerTitleAlignment":"start","wrapTitle":false,"showLoadingIndicator":false,"showHeaderSeparator":false,"contextMenuActions":[],"headerTitle":"Recurring Incidents by Configuration Item","headingLevel":2,"showBorder":true,"bareBorder":false,"telemetry":null,"showDataPassthrough":false,"showAdditionalGroupBySelector":false,"allowAdditionalGroupByPerMetric":false,"metrics":[{"dataSource":"dGFibGVpbmNpZGVudDE3OTMzNzg2Mzk5ODE=","id":"ZEdGaWJHVnBibU5wWkdWdWRERTNPVE16TnpnMk16azVPREU9MTc5MzM3ODY0MzE4Ng==","aggregateFunction":"COUNT","numberFormat":{"customFormat":false},"axisId":"primary"}],"groupBy":[{"groupBy":[{"dataSource":"dGFibGVpbmNpZGVudDE3OTMzNzg2Mzk5ODE=","groupByField":"cmdb_ci","isRange":false,"isChoice":false,"isPaBucket":false}],"maxNumberOfGroups":10,"numberOfGroupsBasedOn":"NO_OF_GROUP_BASED_ON_PER_METRIC","showOthers":false,"disableRanges":false}],"filterPerMetric":[],"sortBy":"value","sortByOrder":"desc","trendBy":null,"showChange":false,"showChangePercentage":false,"showTarget":false,"showForecast":false,"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showGapPercentage":false,"showSparkline":false,"showMetricLabel":false,"showThreshold":false,"showComment":false,"followFilters":true,"showFilterIcon":true,"enableRealTimeUpdate":false,"enableDrilldown":true,"enableClickAndStay":false,"showDataTable":false,"enableCustomEmptyState":false,"componentId":"hua0sqio","emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateHeadingLevel":3,"emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","refreshFrequency":null,"hideDevSettings":false,"configPropModifiers":{},"filterConfigurations":"@state.parFilters","showMaximumRange":false,"allowChangeDateRange":false,"showDateRangeByDefault":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"autoAggregatePeriods":false,"scoreType":null,"showChangeFrom":"previous","useCurrentDateForEnd":false,"period":"M","useDataCache":false,"cacheExpirationTime":0,"showCacheTime":true,"dateFormat":"default","showRefresh":true,"showExportOptions":true,"showFilterAsSeparateSeries":false,"userInfo":"@context.session.user","colors":{}}</component_props>
+        <h>12</h>
+        <name/>
+        <required_translations>[{"comment":"","message":"Incident","code":"PAR_DASHBOARD.f693baf493dc13101293fd18dd03d6e1.2225bab893dc13101293fd18dd03d690"},{"comment":"","message":"Recurring Incidents by Configuration Item","code":"PAR_DASHBOARD.f693baf493dc13101293fd18dd03d6e1.2225bab893dc13101293fd18dd03d690"},{"comment":"","message":"No data available.","code":"PAR_DASHBOARD.f693baf493dc13101293fd18dd03d6e1.2225bab893dc13101293fd18dd03d690"},{"comment":"","message":"There are no scores available for the selected criteria. Contact your admin for more info.","code":"PAR_DASHBOARD.f693baf493dc13101293fd18dd03d6e1.2225bab893dc13101293fd18dd03d690"}]</required_translations>
+        <stored_component/>
+        <sys_class_name>par_dashboard_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 16:46:07</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>2225bab893dc13101293fd18dd03d690</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name>par_dashboard_widget_2225bab893dc13101293fd18dd03d690</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 16:46:07</sys_updated_on>
+        <visualization/>
+        <w>12</w>
+        <widget_props>{"filterPerMetric":[],"refreshFrequency":null,"headerTitle":"Recurring Incidents by Configuration Item"}</widget_props>
+        <x>12</x>
+        <y>0</y>
+    </par_dashboard_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</application>
+        <file_path/>
+        <instance_id>0a75a4e63b53ba54a36804e0b5e45aa7</instance_id>
+        <instance_name>dev364601</instance_name>
+        <name>par_dashboard_widget_2225bab893dc13101293fd18dd03d690</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_widget"><par_dashboard_widget action="INSERT_OR_UPDATE"><canvas display_value="">f693baf493dc13101293fd18dd03d6e1</canvas><component display_value="Vertical bar">23051643b7e03010097cb81cde11a910</component><component_props>{"configVersion":"23.0.0-ci-SNAPSHOT","chartVariation":"stacked","yAxisPosition":"bottom","yAxisShowGrid":true,"xAxisWrapLabels":false,"xAxisMaxLabelSize":100,"showClosestSeriesOnHover":true,"xAxisTruncationType":"end","yAxisStyle":"clean","showLegend":true,"showLegendValue":false,"legendPosition":"bottom","legendHorizontalAlignment":"center","legendExpandToFit":false,"showDataLabels":false,"dataLabelPosition":"middle","showStackedValues":"none","showOverlappingLabels":false,"showPercentageOfTotalInTooltip":true,"yAxisHidden":false,"xAxisHidden":false,"colorConfig":{"type":"default"},"newReporting":false,"enableAddZerosAtApi":true,"additionalGroupByConfig":[],"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"label":"Incident","sourceType":"table","tableOrViewName":"incident","filterQuery":"short_descriptionSTARTSWITHAL-DEMO","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGVpbmNpZGVudDE3OTMzNzg2Mzk5ODE=","dataCategories":["trend","group","simple"]}],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"lineClamp":1,"headerTitleAlignment":"start","wrapTitle":false,"showLoadingIndicator":false,"showHeaderSeparator":false,"contextMenuActions":[],"headerTitle":"Recurring Incidents by Configuration Item","headingLevel":2,"showBorder":true,"bareBorder":false,"telemetry":null,"showDataPassthrough":false,"showAdditionalGroupBySelector":false,"allowAdditionalGroupByPerMetric":false,"metrics":[{"dataSource":"dGFibGVpbmNpZGVudDE3OTMzNzg2Mzk5ODE=","id":"ZEdGaWJHVnBibU5wWkdWdWRERTNPVE16TnpnMk16azVPREU9MTc5MzM3ODY0MzE4Ng==","aggregateFunction":"COUNT","numberFormat":{"customFormat":false},"axisId":"primary"}],"groupBy":[{"groupBy":[{"dataSource":"dGFibGVpbmNpZGVudDE3OTMzNzg2Mzk5ODE=","groupByField":"cmdb_ci","isRange":false,"isChoice":false,"isPaBucket":false}],"maxNumberOfGroups":10,"numberOfGroupsBasedOn":"NO_OF_GROUP_BASED_ON_PER_METRIC","showOthers":false,"disableRanges":false}],"filterPerMetric":[],"sortBy":"value","sortByOrder":"desc","trendBy":null,"showChange":false,"showChangePercentage":false,"showTarget":false,"showForecast":false,"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showGapPercentage":false,"showSparkline":false,"showMetricLabel":false,"showThreshold":false,"showComment":false,"followFilters":true,"showFilterIcon":true,"enableRealTimeUpdate":false,"enableDrilldown":true,"enableClickAndStay":false,"showDataTable":false,"enableCustomEmptyState":false,"componentId":"hua0sqio","emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateHeadingLevel":3,"emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","refreshFrequency":null,"hideDevSettings":false,"configPropModifiers":{},"filterConfigurations":"@state.parFilters","showMaximumRange":false,"allowChangeDateRange":false,"showDateRangeByDefault":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"autoAggregatePeriods":false,"scoreType":null,"showChangeFrom":"previous","useCurrentDateForEnd":false,"period":"M","useDataCache":false,"cacheExpirationTime":0,"showCacheTime":true,"dateFormat":"default","showRefresh":true,"showExportOptions":true,"showFilterAsSeparateSeries":false,"userInfo":"@context.session.user","colors":{}}</component_props><h>12</h><name/><required_translations>[{"comment":"","message":"Incident","code":"PAR_DASHBOARD.f693baf493dc13101293fd18dd03d6e1.2225bab893dc13101293fd18dd03d690"},{"comment":"","message":"Recurring Incidents by Configuration Item","code":"PAR_DASHBOARD.f693baf493dc13101293fd18dd03d6e1.2225bab893dc13101293fd18dd03d690"},{"comment":"","message":"No data available.","code":"PAR_DASHBOARD.f693baf493dc13101293fd18dd03d6e1.2225bab893dc13101293fd18dd03d690"},{"comment":"","message":"There are no scores available for the selected criteria. Contact your admin for more info.","code":"PAR_DASHBOARD.f693baf493dc13101293fd18dd03d6e1.2225bab893dc13101293fd18dd03d690"}]</required_translations><stored_component/><sys_class_name>par_dashboard_widget</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-10-30 16:46:07</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>2225bab893dc13101293fd18dd03d690</sys_id><sys_mod_count>0</sys_mod_count><sys_name/><sys_overrides/><sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package><sys_policy/><sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope><sys_update_name>par_dashboard_widget_2225bab893dc13101293fd18dd03d690</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-10-30 16:46:07</sys_updated_on><visualization/><w>12</w><widget_props>{"filterPerMetric":[],"refreshFrequency":null,"headerTitle":"Recurring Incidents by Configuration Item"}</widget_props><x>12</x><y>0</y></par_dashboard_widget></record_update>]]></payload>
+        <payload_hash>-1040367130</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>c027542c93945b101293fd18dd03d679</source>
+        <source_table>sys_update_set</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 16:46:07</sys_created_on>
+        <sys_id>ae25bab893dc13101293fd18dd03d693</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a18db450f40000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 16:46:07</sys_updated_on>
+        <type>PAR Dashboard Widget</type>
+        <update_guid>6e25bab890dc1310e04dda945a3d1b92</update_guid>
+        <update_guid_history>6e25bab890dc1310e04dda945a3d1b92:-1040367130</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">0675b2f893dc13101293fd18dd03d6ff</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 16:47:26</sys_created_on>
+        <sys_db_object display_value="" name="par_dashboard_widget">par_dashboard_widget</sys_db_object>
+        <sys_id>028a7e7270d847f4a1e9bdc5e00ebbb9</sys_id>
+        <sys_metadata>2225bab893dc13101293fd18dd03d690</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_scope_delete display_value="">2970bc66dfe84872b0916556ab78d3e4</sys_scope_delete>
+        <sys_update_name>par_dashboard_widget_2225bab893dc13101293fd18dd03d690</sys_update_name>
+        <sys_update_version display_value="par_dashboard_widget_2225bab893dc13101293fd18dd03d690">ae25bab893dc13101293fd18dd03d693</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 16:47:26</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

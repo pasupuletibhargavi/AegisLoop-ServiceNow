@@ -1,0 +1,1908 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=20793000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from>f64cc4e3934493101293fd18dd03d675</copied_from>
+        <copied_from_name>AegisLoop - Incident Recurrence </copied_from_name>
+        <description>AegisLoop | Closed-Loop Service Resilience. This flow will evaluate newly created incidents, identify recurring failures affecting the same application CI, and support business-impact-based prioritization and Problem Management escalation. Designed for the MedSure ColdChain Logistics demonstration scenario.</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>aegisloop__incident_recurrence_detection__impact_scoring_v12</internal_name>
+        <label_cache>[{"name":"Created_1.current.cmdb_ci","label":"Trigger - Record Created➛Incident Record➛Configuration item","reference":"cmdb_ci","reference_display":"Configuration Item","type":"reference","base_type":"reference","parent_table_name":"incident","column_name":"cmdb_ci","usedInstances":{"5223cbaf-6601-47c6-adf0-b58bbd116393":[null],"2e3513d9-7997-4263-aefb-a45065bf177f":[null],"06a75eb0-4dc6-48fe-968f-c5d964b50d79":["cmdb_ci"]}},{"name":"2e3513d9-7997-4263-aefb-a45065bf177f.Count","label":"9 - Look Up Records➛Count","reference_display":"Count","type":"integer","base_type":"integer","usedInstances":{"f239caf6-3629-411d-a973-d4824ae55110":["condition"],"24fc908b-7240-49e7-93ff-8d6650d1dca0":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created_1.current.business_service","label":"Trigger - Record Created➛Incident Record➛Service","reference":"cmdb_ci_service","reference_display":"Service","type":"reference","base_type":"reference","parent_table_name":"incident","column_name":"business_service","usedInstances":{"871d5562-ef7c-4019-8aee-5ae27123688c":["business_service"],"b78bc0ec-bfb9-40a4-a776-6a28d541c5ed":["business_service"],"06a75eb0-4dc6-48fe-968f-c5d964b50d79":["business_service"]}},{"name":"5223cbaf-6601-47c6-adf0-b58bbd116393.Count","label":"1 - Look Up Records➛Count","reference_display":"Count","type":"integer","base_type":"integer","usedInstances":{"8f62dd4d-092a-45c6-8677-f294b0280f66":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"afc8511e-3d9a-4347-923b-19a1e7ffe6f5.Records","label":"4 - Look Up Records➛Service Records","reference":"cmdb_ci_service","reference_display":"Service","type":"records","base_type":"records","usedInstances":{"5922fb9d-6889-4c41-b265-a1617fc02fa9":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"0fe45fe3-4783-4de4-9daf-e8beb570a4e7.Count","label":"22 - Look Up Records➛Count","reference_display":"Count","type":"integer","base_type":"integer","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created_1.current.sys_created_on","label":"Trigger - Record Created➛Incident Record➛Created","reference":"","reference_display":"Created","type":"glide_date_time","base_type":"glide_date_time","parent_table_name":"incident","column_name":"sys_created_on","choices":[{"order":0.0}],"usedInstances":{"5223cbaf-6601-47c6-adf0-b58bbd116393":[null]}},{"name":"5223cbaf-6601-47c6-adf0-b58bbd116393.Records","label":"1 - Look Up Records➛Incident Records","reference":"incident","reference_display":"Incident","type":"records","base_type":"records","usedInstances":{"6fdfe35f-4102-4ef2-a756-aec5d1810d74":["items"],"6aa2a5e8-9bc6-42ef-973a-97af1e5751ed":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created_1.current.sys_id","label":"Trigger - Record Created➛Incident Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"incident","column_name":"sys_id","usedInstances":{"5223cbaf-6601-47c6-adf0-b58bbd116393":[null]}},{"name":"6aa2a5e8-9bc6-42ef-973a-97af1e5751ed.item","label":"20 - For Each➛Incident Record","reference":"incident","reference_display":"Incident","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"Created_1.current","label":"Trigger - Record Created➛Incident Record","reference":"incident","reference_display":"Incident","type":"reference","base_type":"reference","usedInstances":{"bf64d01b-4b19-4cee-9a27-93ae606e62cd":["record"],"871d5562-ef7c-4019-8aee-5ae27123688c":["business_service"],"b78bc0ec-bfb9-40a4-a776-6a28d541c5ed":["business_service"],"615ad099-fe07-49f9-9284-536163bf0a46":["record"],"06a75eb0-4dc6-48fe-968f-c5d964b50d79":["first_reported_by_task"],"41010a1d-f887-4433-83d5-affa7027daaa":["record"]},"attributes":{}},{"name":"Created_1.current.business_service.sys_id","label":"Trigger - Record Created➛Incident Record➛Service➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"cmdb_ci_service","column_name":"sys_id","usedInstances":{"afc8511e-3d9a-4347-923b-19a1e7ffe6f5":[null]}},{"name":"5922fb9d-6889-4c41-b265-a1617fc02fa9.item.busines_criticality","label":"6➛Service Record➛Business criticality","reference":"","reference_display":"Business criticality","type":"choice","base_type":"choice","parent_table_name":"cmdb_ci_service","column_name":"busines_criticality","choices":[{"parameters":{"name":"cmdb_ci_service","dependent_values":[""],"dependent_values_map":{"":"1 - most critical"}},"image":"","sequence":1.0,"used":false,"selected":false,"label":"1 - most critical","reference":false,"rawLabel":"1 - most critical","missing":false,"value":"1 - most critical"},{"parameters":{"name":"cmdb_ci_service","dependent_values":[""],"dependent_values_map":{"":"2 - somewhat critical"}},"image":"","sequence":2.0,"used":false,"selected":false,"label":"2 - somewhat critical","reference":false,"rawLabel":"2 - somewhat critical","missing":false,"value":"2 - somewhat critical"},{"parameters":{"name":"cmdb_ci_service","dependent_values":[""],"dependent_values_map":{"":"3 - less critical"}},"image":"","sequence":3.0,"used":false,"selected":false,"label":"3 - less critical","reference":false,"rawLabel":"3 - less critical","missing":false,"value":"3 - less critical"},{"parameters":{"name":"cmdb_ci_service","dependent_values":[""],"dependent_values_map":{"":"4 - not critical"}},"image":"","sequence":4.0,"used":false,"selected":false,"label":"4 - not critical","reference":false,"rawLabel":"4 - not critical","missing":false,"value":"4 - not critical"}],"usedInstances":{"53b60144-84e2-4652-900f-a79403831325":["condition"]}},{"name":"20a50f6f-8090-4580-9d8b-a4783b0e5e5c.item","label":"18 - For Each➛Problem Record","reference":"problem","reference_display":"Problem","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"afc8511e-3d9a-4347-923b-19a1e7ffe6f5.Count","label":"4 - Look Up Records➛Count","reference_display":"Count","type":"integer","base_type":"integer","usedInstances":{"4b4c197f-5b6a-4c8c-95e5-9062624c561f":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"06a75eb0-4dc6-48fe-968f-c5d964b50d79.record","label":"12 - Create Record➛Problem Record","reference":"problem","reference_display":"Problem","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"2e3513d9-7997-4263-aefb-a45065bf177f.Records","label":"9 - Look Up Records➛Problem Records","reference":"problem","reference_display":"Problem","type":"records","base_type":"records","usedInstances":{"20a50f6f-8090-4580-9d8b-a4783b0e5e5c":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"6fdfe35f-4102-4ef2-a756-aec5d1810d74.item","label":"15 - For Each➛Incident Record","reference":"incident","reference_display":"Incident","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}}]</label_cache>
+        <master_snapshot>1dce06b493d813101293fd18dd03d6d8</master_snapshot>
+        <master_snapshot_digest/>
+        <name>AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>07d29c2493945b101293fd18dd03d6cc</remote_trigger_id>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>947ff0b8939013101293fd18dd03d694</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name>sys_hub_flow_947ff0b8939013101293fd18dd03d694</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-01 10:29:47</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=947ff0b8939013101293fd18dd03d694"/>
+    <sys_variable_value action="delete_multiple" query="document_key=947ff0b8939013101293fd18dd03d694"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="incident">short_descriptionSTARTSWITHAL-DEMO<item endquery="false" field="short_description" goto="false" newquery="false" operator="STARTSWITH" or="false" value="AL-DEMO"/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>true</on_insert>
+        <on_update>false</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-29 10:18:31</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>07d29c2493945b101293fd18dd03d6cc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-29 10:18:31</sys_updated_on>
+        <table>incident</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>947ff0b8939013101293fd18dd03d694</identifier>
+        <identifier_type>flow</identifier_type>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:23</sys_created_on>
+        <sys_id>a5ce46b493d813101293fd18dd03d684</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:23</sys_updated_on>
+        <trigger display_value="">07d29c2493945b101293fd18dd03d6cc</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=947ff0b8939013101293fd18dd03d694^sys_idNOT INa5ce46b493d813101293fd18dd03d684"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=947ff0b8939013101293fd18dd03d694"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=947ff0b8939013101293fd18dd03d694^sys_idNOT INd87ff0b8939013101293fd18dd03d699"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>947ff0b8939013101293fd18dd03d694</id>
+        <name>AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:47</sys_created_on>
+        <sys_id>d87ff0b8939013101293fd18dd03d699</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 08:11:47</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=d87ff0b8939013101293fd18dd03d699"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=947ff0b8939013101293fd18dd03d694^sys_idNOT INa07ff0b8939013101293fd18dd03d6a6,a07ff0b8939013101293fd18dd03d6be"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</model>
+        <model_id>947ff0b8939013101293fd18dd03d694</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_947ff0b8939013101293fd18dd03d694</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:47</sys_created_on>
+        <sys_id>a07ff0b8939013101293fd18dd03d6a6</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=a07ff0b8939013101293fd18dd03d6a6"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</model>
+        <model_id>947ff0b8939013101293fd18dd03d694</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_947ff0b8939013101293fd18dd03d694</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:47</sys_created_on>
+        <sys_id>a07ff0b8939013101293fd18dd03d6be</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=a07ff0b8939013101293fd18dd03d6be"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=947ff0b8939013101293fd18dd03d694"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=947ff0b8939013101293fd18dd03d694"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=947ff0b8939013101293fd18dd03d694^sys_idNOT INe47f34b8939013101293fd18dd03d645"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>e47f34b8939013101293fd18dd03d645</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 08:11:48</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VY227bOBD9FUFPu4AD6GLHcd6ycYoaaBvAdrcPQSBQEmkTS5OuRCn1Fvn3DnWxZV0cO1Ja5yWAOAx55vDMGdIPP3WGXMz0a32OXIb1nk65xAFHbL5ZYxiWatjhaKViK8R9JEWw0a9lEOGeTgKxmuPVmiEJkwliIQyKwMeBfm329BixCM824cSHleD/k2WyNfUsDN+Ue9THXMKQT0NYbPNvFpnsIt6SMj/AXL9+eOzpaxTAWlLt87MUomozj3hoZGHDs03bsgzDuuqb7qXtmpZvI2wYsGA58RI4WZP/LjP8Q2LuY3+bdIWaACP/nrPNdsYSmE1pWKEfIf0fVr8y1DyCAbuH09j208moSIe9paAevl9LKng6kuJMg4JFK/4lxa9IxARFTOYkwkgUwnp4rSArEBkiMluKp2m+4QfKk+yyIBMeYtsvJGVA3UjiUBFOKAPqnZSbUERBgn56d3s/HTvfbua3H++mzvRuNp9Obud3Y/05ycv5HqkVU4QZFidN53l78h8oZuoAebRyAU1PD72AruWNJ2mcS+y5t5PtreA+TVipSNfLQ+G+dPPsD2nXMBrV6xV2zBUcLkUggeEULMRm85vpfPZtMv948+lifPf5/mQFX14i5GPUoGCXFBRc5KAGpKyho5jnIS1nI8eIuW8Yf0jOmRe9Vs0r4WM23i2nQ3CxAH1Tvo6kYusJcRk6UjjI950Cj2oqYHpJ3mluVY2/rO4g4rCEsz2hqsYTIreMfqIhJPAAFTrD36P0GC7ArkhOXrIDTCefsh2mEdcEnCz80bwoAO6kllsgmazQIqMcFmTYkwWVkK9h8eszDUPKF4UkmjAknFUgbHcH8Wl5wimUsCWWxy7Lv3okcYnbUg87ufJNkxAXE8sYqro3DdslpjE0Boj4tmF4VqHyq2AaUcqSYN7EAU6r/zCRKjtCiWWKM/BGsVaOklG8r8GcBCWRzGZuu4FmdgTNUtBKdmmf5JdbWabD4311Hkqt41sD8mME/+Efa5tqwhH+SJh4Aqtu740u8v5bBCLiftmd1BYa5dpuhvZXRuffb+eTRAT4MJ79GefkkLtDyWWN+KYDb7SJ6Y5wHxtgiTa4oTsYjVwPWYQML4fYMkveuINRi+1deOIL4ovr1Nvkj7XCiev0doIztgBYccmTAbb3x0yYte6Yxt6HDz4tMXcAauAw5XQVO1wweErnsW6rvbJ1vKvvthVPrkbewBwOvSG8gaDiSR+7yOxbAzQaXtpXg1LFV6AcgilrmPktL6NwEyZAGtzgaxo6r0f/W8o2xFKqdtS6h3O49CZLoHTPQuNUp6QlHiMC7YvgF5PdPG2GoR8mr+U3aubHgFLHrv1WVK6Qy8rlApD8A+N7SNSVtYGzs3udlRQV7+fa+nWG+1eDEbHr/YiM6vxoB6YZ5tnfRY6sn7ixEusuJcfqP64to8ZbxCskXJJJ8Xpx4P7TFSlm56RYb0eK3frOlddi45P0NWDfUb9LLiEdNj0FATuCFL18LDQIaLCnRomW/aaJfc3daHKJgWEGd23YX1Ng2pr4gR5TRbbV9x/Fld7tK60PhrXsanZ+Xa2km27f1tgfosHAbrhpj8pv6zpAL+A9+x53cs3EdSV4sNGdtm55zdpWV5DsviKObGKdZl3fydplXdvLXsq6fZc69MtADYoz7T+PvwBbirzS5R8AAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=947ff0b8939013101293fd18dd03d694^sys_idNOT IN181d3d74935813101293fd18dd03d6cc,207f34b8939013101293fd18dd03d63e,247f34b8939013101293fd18dd03d641,287f34b8939013101293fd18dd03d642,2c7f34b8939013101293fd18dd03d63c,8dc0493c939013101293fd18dd03d63d,a07f34b8939013101293fd18dd03d63c,a07f34b8939013101293fd18dd03d643,a47f34b8939013101293fd18dd03d63a,a47f34b8939013101293fd18dd03d63d,a87f34b8939013101293fd18dd03d63e,ac7f34b8939013101293fd18dd03d63f,ac7f34b8939013101293fd18dd03d641,daab35f0935813101293fd18dd03d60a"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>24</order>
+        <parent_ui_id>b4c87f51-cd95-4e36-bcbc-73c8251b18e5</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 12:41:01</sys_created_on>
+        <sys_id>181d3d74935813101293fd18dd03d6cc</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>b78bc0ec-bfb9-40a4-a776-6a28d541c5ed</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/9VUTY+bMBD9K5HPCTIQKOS2VRWph+5KbbWX7cYyeEgsGUNtk49G+e8dA8nuto20qipVy4kZv5l5z/Pg4UikIAuSCqB5HqZlHMZxRGmUzcMijYswEjGHsCBTonkNiNxy1YHFuH/BRGuaQkH9raM0FsdjRHlCq7SaZTSns3mS0VkusmLG5++yuKCQQFIG0kF9Oq0smK0sgZVGOllyJd1haBOuOjyzjFcVlA7EkE0oXYlmp52ssaaxjrVg2KbpzFhF8VmBxXOOReyC9RA7YCJkLqRtFT/cv1kB5UYqYUCTxcPjlLTc4GocGLI4/nLkDi0wxQtQqPMr1CjbwWQQPn315s8NlhKUsH+wgh+DsRsHsO04oDHCswqnBPYOtAAcWHFlYUpqrgV3jTmQhTMdJgxwcafV4YLYSO2wKfHYvZU/cEKY0v7x6ApQZQkD4hKycbdDutw0uJ271slGDxnHcdXjYaO6Wt8OUrwroOKdcmdXYAZXyAS0nrinMvCsvmya3efzvKXUvcSRs2rQBJeIO2dk0Tm8I9wMoMewD6t520q9Zmi7reyLkUodrBUGQaWaHc60cq0DXnreAV4TD5aY/9Cn77mRXsQnbIPFp148+975uYOMkTDrNfeCWb8whFo0autusPEWRpqn6fkXEAJNrhoB5k97f9bz6TewZ1E4D/M0ZxzW0ipGWdFZqcFaJusWxTBuLUb+En7/CN+P2MnHHju5eY79S797mpPbgeZrJb4oviL5bPfnudHq9F9ZPftPJh8ZvTGXX/P240+K43Gb4AYAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=181d3d74935813101293fd18dd03d6cc"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>9</order>
+        <parent_ui_id>53b60144-84e2-4652-900f-a79403831325</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>207f34b8939013101293fd18dd03d63e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>2e3513d9-7997-4263-aefb-a45065bf177f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/9VX3U/bMBD/V6o8R1FCSmG8TSCkPQATIF4Ysxzbaa25duY4LaXq/75z7KSlH1BKt8Fj7vN3d7+7uvfTgNPgJDjOu3GMk8PjozhO0zju9VKCkyxLeySLs24WhIHEQwaWBmeCwecIi8p+F1qBYAgSystC4MmdV3xvFWTABdVMBif3D2FQYA2RDNPByXRJZSYFQwJnTID/rU3UubRZw61BPnNeBW0TNJ9IutBKU4slDgP2aJikDFLlWJQsDIZYUmyUnrQSzTC9kmIuGHBpIGJgjR9L/gThj2NrlzMoizCnaz+Rb5ITk4HihF0VhivpJA6oUypRDeWlK8C2l+W4EqZpL0iqEuKxwmK2IDyi/GagxtdNwnMu6/K8UiiCRfuFjdE8qwwr7SwYTAsCoSEuCi77CCY74rUzYBlGfQEfUS7UGJKWvC8jTCzwCFqEo3OQn9XiO6y5reICwoAzAOICpo1c00tV6borI0REVdYKjWXpYgWzulfod2VRuqp9fci1CAxKonlhvoLDiPlSZuFWPD6M55QgSlJuc5YLZCZDmiHCf1TgTafTUxi3YRQlEak0tNNE3mA2+4nr/M7S6IqtLsD7gu22NKeLVW3bkbXO69rk1+eZzK9Psrf1Abj/aYFs5z/c/ry2Ea7gV9aCHL1IgsP5vEulDXKdW9iLVXLvzNBzzgR9dta3ANc4X1mydbLJJryeoLnNsXTfDz79ff+Q9ARAFLl+cym4rH9e7QXbC2/jl4/XlyUe1OOfs7aW4ZKsshd3jOo87X5l67k2/N0CZON4A4g6tw7lGuDNfW3Ce+qme6NuevA26gJx7qct+rZraxrcvKLs6Br7J2uPl+2BXQsOyeyhpf7pbjmTt+Y8sDmXdjN903IuMstpzjYQbM9vtA3LFv7N7R6Aq8+H3LKiMad9ZubZGyuqzBiLX+v0nl3tDtXlvfu9131x93rJfM9gB5BmJYxq8cGXrN6GZOez8E0a1q+7ti22xvMCP3auW3BrEfvbwNscnszdPT68/sXvWgLPu41rk4RO+yn+2ezK3Yc//J7vc3UPAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=207f34b8939013101293fd18dd03d63e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>14</order>
+        <parent_ui_id>f239caf6-3629-411d-a973-d4824ae55110</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>247f34b8939013101293fd18dd03d641</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>bf64d01b-4b19-4cee-9a27-93ae606e62cd</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UUW+bMBD+KxXPBJlAaJK3aVGkPqyVuqkvXYWMfSSWjGHGpM1Q/vvOYJK067qoizRNGm939n333eePu289wb25FwMn4SxMWBRG0ZiQ8TQOsyTKwjGPKEDo+Z6iBeBNDazUHOMNlY1NtO1HDdQAT8OANVqDMrsdnnNRV5Ju79w1zLC1kBzPvfn9g+9VVCOiAe3N2xdHZltBKmkGEgsXJWsKBL24WiDGqWyH6tuB7kv6tgfG3KGnwibxyPIJie/BkwHFAdvlVNbgewVVnJpSb7250Q0mcGp+o+R2f2MtlOknLehTLb4jfkzsvRxwNOZU2IepU2gQpxQMbiojStVnDM3koFwpm0Jd9yNYbSGnjTRH2jY14kFlKVsSPcP887p8vB36LYXqpnNsZcmo3EfUGC2yxkBtnwMkdKIUtKqEWqWVLjeiK0YqRbCSGAS5LB+xZy1WKqDM8g5QIBosMb/o0ndUCzvEJ4TB4l03fPqtsX37MRzhtJu5GzjtHgqv1kyLynxA4A04mjvf2TWbvGUANju89xHmwbJCMdHp9JNLrw4n73PrF9vv4rrvdyrXZ8W/4O78+izn7Do5m12nf8mujtE/5tffuZSM31xTRy/dGbM+cijaDdt8bQiJeNuShF5OICOjmLNkFE9zGM2SaT5iEz5L4mxC+OUs6Dfba6v3z8De+R9AgRQMXPQk/JMVGQCWAiSvX5Fo+BFcg3TjGux399n+hjAh3fd/hZ9xhT/8AOvq4GlzCAAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=247f34b8939013101293fd18dd03d641"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>19</order>
+        <parent_ui_id>20a50f6f-8090-4580-9d8b-a4783b0e5e5c</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>287f34b8939013101293fd18dd03d642</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>41010a1d-f887-4433-83d5-affa7027daaa</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1U32+bMBD+VyqeCTIhZCRv06JIfVgrdVNfugoZ+0gsGcOMSZuh/O87g0nSH+uiLtI0abz5zvfdd58/7q71BPfm3gQ4CWfhlEVhFI0JGSeTMJtGWTjmEQUIPd9TtAC8qYGVmuN5Q2VjA237SQM1wNMwYI3WoMxuh3ku6krS7a27hhG2FpJj3pvf3fteRTUiGtDevH2WMtsKUkkzkFi4KFlTIOjF5QIxTmU7VN8MdJ/Ttz3wzB16KmwQU5ZPSHwPHg0oDtgup7IG3yuo4tSUeuvNjW4wgFPzayW3+xtroUw/aUEfa/ED8SfE3ssBR2NOhf0xdQoN4pSCwXVlRKn6iKGZHJQrZVOoq34Eqy3ktJHmSNumRjyoLGVLomeYf1mXDzdDv6VQ3XSOrSwZlfsTNUaLrDFQ2+cACZ0oBa0qoVZppcuN6IqRShGsJB6CXJYP2LMWKxVQZnkHKBANlhhfdOFbqoUd4jPCYPGuGz793ti+/RiOcNrN3A2cdg+FV2umRWU+IvAGHM2d7+yaxW8ZgM0O732EebCsUEx0Or1w6eUh8z63frX9Lq76fqdyfVL8C+7Or09izq7x2eya/CW7Okb/mF9/51IyfnNNHb10Z8z6yKFoN2zzrSEk4m07JjQm+TQfJWRGRpM4IaMZT7IRnXxIooxADDELhIHitcX7J1Dv/AegQAIGLnoK/slqDABLAZLXr8gz/ASuQbpxDfZ7+2x/Qjgl3fd/fZ9xfd//BIgbQntvCAAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=287f34b8939013101293fd18dd03d642"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>8f62dd4d-092a-45c6-8677-f294b0280f66</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>2c7f34b8939013101293fd18dd03d63c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>afc8511e-3d9a-4347-923b-19a1e7ffe6f5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/9VXTU/jMBD9K1XOUZSQUlhuKxDSHgAJEBcWWY7ttNY6TtZ2WkrV/77jOEnTLyiluwvHeL7ejN+buo8zj1PvzDtN+2GIo+PTkzCM4zAcDGKCoySJByQJk37i+Z7EGQNPgxPB4HOMRWm/SUYTRDjSTI05sRbKdSHw9KF2uGsNZMQFVUx6Z49PvldgBRkNU97ZbMVkpgVDAidMQPy9Ldi7ttX9ncEuBa+DtwWaTyRd6lxRiyX0PfZsmKQMSqVYaOZ7GZYUm1xN2xPFML2RYnEw4tJARs86P2v+AulPQ+uXMmiLMGdrP1E9JHdMRjlM6KYwPJfuxAF1xlyUmbx2DdjxshSXwjTjhZNSQz5WWMwWRI0ovRvlk9um4CWXVXu1UeQEi/YLG6N4Uhqm7V0wwTJIhDJcFFwOUaHyMa+CAUsWDAV8BKnIJ1BU86EMMLHAAxgRDi7h/KI6fsCK2y6uIA0EAyAu4LaRG7rOS1VNZYyIKHVlUFhql8ubV7NCv0uL0nVd94fciMBBE8UL8x0CxqxuZe7vxOfjcEEJkkvKbU3dIbWeasTpzxKC6Wx2DrdtGEVRQEoF0zRBUmoumdYN6wMXMJ+v0/8jqfYTzHm3o12nsTF404hq6Syd1dKJDiYdgPufxGNU+fm085YaXMNvSIKcvEqC48V961wZ5CbX0cQ6tfdm6CVngi6t9B3ANcE3lmy9ZLoNb03Q1NZY2e1HX363f0p6AiCK3Ly5FLDNLCUB6GF4G76+vL6t8KC6/s4mt2dYk3X24p7Jey/7b9nqXhv+7gCyCbwDRL17h3ID8Ga/Nulr6sYHo2589D7qAnEeZy36dmobBty8oOzVNf4v1h+v+gO7OgHR/Kml/vl+NaP31jyyNVe0Gb9LnF1mOcvFFoId+H22RWz+31T3CELresiJFU04HTKzqN540dxMsPi1yV6zq9VQ1d6H33r9V7U3iBY6Aw0gxTRcVfexF63vhmjvtfBDGjasprYrtibyCj/3bltwGxHXu4G3NWoy9w/48PoXv2sRPO+2yibynfVL/KvZl7tPfwCJKd8JeQ8AAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=2c7f34b8939013101293fd18dd03d63c"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>13</order>
+        <parent_ui_id>f239caf6-3629-411d-a973-d4824ae55110</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:17:33</sys_created_on>
+        <sys_id>8dc0493c939013101293fd18dd03d63d</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>871d5562-ef7c-4019-8aee-5ae27123688c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/9VUXWvbMBT9K8ZP23CMnA83Tp86RmEPa2EdfWkbIVvXiUCWPUlOmoX8911ZdtquKytjMOon6+p+nHPvubrZh4KHizDlQLIsSYtJMpmMCRnPp0meTvJkzCcMkjyMQsUqQM8Nky0YPHc/aGh0nUuobltCJny/Jyk7mUFORlNepKPpvIRRls7LUTHjWTrNZ4SfZLGGotb8cFga0BtRAC20sKJgUtidT5QsW7wzlJUlFBa4t84IWfJ6q6yoMKY2ljag6bpudR9F8FuCwXuGQfTo61yM9xkjdi5MI9nu+g1TKNZCcg0qXNzcRWHDNI7Hgg4X+1+u7K4BKlkOEpl+gwqJWwg89ejV0x8SnAuQ3PxGDq4Mnm1fgG76AtgkhyqJQri3oDhgwZJJA1FYMcWZrfUuXFjdokED45dK7o4ea6EsJg2d770RP7BCkpLuc94lIMsCvMfxSPvpenOxrnE6l40VtfIWy3DY/WUt20pdeCpOF1CyVtpBF2jBEVIOjQPuoHic5dW63n4d6p0L1VHsMcsaRXA8MWu1yFuLPcLJAKoM89CKNY1QK4rC24guGKFU8UriIS5lvcWaRqxUzAqHO8Y2sfgc7Z868zXTwpH4gmkw+NCRp99bV9fT6AHTjnNHmHYDQ1eDQm3sGSbewBGmN3YQnyvPqdRdPY30rRgCEYFttQo6+QYfgvGpqyWqBhlQg6sCf8ywYTroPHXgZR4o2Ab3dJxMkyzNKIOVMJKS+GNrhAJjPnfZr7qQd+9Pb5XLoMHgBIcMPl+MEylaJ8t3SRTgBkbB2OF0MT1uHxZ3/gj9cIiGlzEBMntxN2D6sAqP2vzwOj6HT/MePu27w4zBk9PF85dpoBp4rsHZY9+/fAIczODCw3wtxSfBL1AeXoDHtn77yb/a/vl/2vse0Rtb/BfW/XD3ExeQ80v3BwAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=8dc0493c939013101293fd18dd03d63d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="Log">0e0ae8c2531003003bf1d9109ec587c8</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>5bc1bcc6531003003bf1d9109ec587d4</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>8f62dd4d-092a-45c6-8677-f294b0280f66</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>a07f34b8939013101293fd18dd03d63c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>b4270ac1-c038-4d70-8c80-17becb9a0243</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/91UXWvbMBT9K0LPiYmTZl3zlvVjFNpmtNA9lGIU6ToRyJInyUm7rP+9V7bielkYzdjDGISAjo+uzj3342FDpaATOp7zdM75h/EoHQxG+JvnqThJByfAxx+PxTHtUc0KQKYyi0zBChRCK6aqgEmdGzwK6UrFnu8jetmgfCmVsKDp5OGxR0tmMY4HSyebnU/+uYRMsTmGntDTpZEc8Pp75W0vXkVte+SGBxDi29DGiqBj0KPw5EELwKdyphz0aMG0YN7Y5xaxwMRMqzdgKbXHaDSQn5z8jqGPBoGXA6bEofnWHrPoTgM3GhwmvmmV9/vkxmgg/X7H2o7Ml94bN3q7U4DITLvMr8xqqRcd8hqRN/KwSz631tgOFeI5ckcvWCYBOauUPz08g/TdGQwPyWB0QAZHIYPG/FnppcHWo2loDTZXUSw3qir0TdM+tM33fqfXG/Rsb8tXDssNZWip0COxYfK7pVnfbvvhQupaUfyoDGeqPTHvrZxXPvi7oaCgwEBZwcoSjchKa1ayvoxii2Sh8JDkyqzxUScXOmE8pJZgB7PkAvGzGr5nVoY0rzEMXn6pmzP7VoV3m0Sj4qy2JRAct7L0Uwy3gigumF3P5HD0u5mE8c8zWIBzbAGdykzPP1/eXc1mX8gPcgu8srUtROBy4B7EhEw9UcCcJ0MCzCoJlkyv+mfn1zMiNZdBqSNrdJPkptIC/y3xSyAOXyWnRudyUVkWnCCXHoqEfKqc1KiDyKJEiwgEKQ0hZI7WJr9usX9V5p+t1Tvsq3qU3lvC7cXrtn57ixpXq9uG3078X1utw/H4sN3ajvdB0/2/D+/jKxlB79zxBwAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=a07f34b8939013101293fd18dd03d63c"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>21</order>
+        <parent_ui_id>6aa2a5e8-9bc6-42ef-973a-97af1e5751ed</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>a07f34b8939013101293fd18dd03d643</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>ab7215aa-20bb-43f3-9401-f505ae1129ce</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1U32vbMBD+V4Kf4yDbceLkbVAKfVgL3ehLV8xZOrcCWfZsOW0W8r/vZMtJ2q5d6AJjsDwEdNLd90OfdbvxpPCW3hQFCxbBjEdBFIWMhck0yGZRFoQiAsTAG3saCqSTNfKyFrRegWptYbOZAYQQY+IvMj7zpyHm/mIeAf1BHmA8jwMUE2mw2G6pT8imUrC+ce1U4Q9SiRq1t7y9G3sV1IRksPaWmxdbZl1hqiBDRY1nJW8L1GZ0cUYzjlUxdF8PMl7Kshi0Fm56Km2RtiyfgI09fDKoBRJcDqrBsVeAFmDKeu0tTd1SoUYQV1qtdycepDa90gKeGvmD5k+ZPZcjSePOhd0ydQ4N5pSS41VlZKn7ioFMDc6Vqi30ZS/Beos5tMoceNs2NA8rS9mS6BnmXx7Kx+sB71zqTp1jq0oOarcCY2qZtQYbex2osDOlgKqS+j6t6nIlu2aiUkzuFS0muSofCbOR93oC3PKekEEwOaf6WVe+gVpaEZ9pDDVvO/Hp99bi9jIc4bTT3AlOu4uiow2vZWU+0eAVOprbsYtxFr8XAL7Y3/fBzH2Upeay8+lVSi/2Ox9L61eLN7rs8Y7l+qz5De4ur89qLq7xyeKa/KW4Okb/WF5/l1IWvvtMHdx0F8zmIKEUN4L51jIWic0mZBCzfJb7CVswfxonzF+IJPNhOk+ijGGMMX/z4f2TUR/8BrAgAgZHPYXx0W4MA84lKtH8wp7hI3AA6coB7N7tk30JwYx1v//P9wmf77ufABCYSIcIAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=a07f34b8939013101293fd18dd03d643"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>a47f34b8939013101293fd18dd03d63a</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>5223cbaf-6601-47c6-adf0-b58bbd116393</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1WXW/aMBT9KyzPGUoKpR1vVbtqldYhFdQ9dJ3l2A5YM06WOFCK+O+7jp2EQqCU0mmV9hTl+n4cn3uu7bu5w6nTdbyw7XnYPz498bxWy/M6nRbBfhC0OiTwguNPjutIPGbgmUaJQmoWMzBNsMhKG04JmChPY4Fnt3YFN1TUeAQ7GXFBEyad7t2968Q4gWyKJU53vrKkUyOBAyYg/HwUcaIr7QqyCOwDosbAoKwBnn+6UNmmjxKqsbRchz0oJimDciEWKXOdMZYUqyiZlZaEYdqTojKMuFSQzdHODyl/hNStI+0XMtgWYWat/EWWI2M2GFLY/LxEX7JWQ7CF6i3cyv9R++NVf8qWA/wFkEtZiDOhzver6b+05pGuaTbYixWPoMVOS9OPA2FZIZHIxvKbaZFTIrytUZZZudggsCwFYlmsm6e7YVsT9kfR9KZg/pLLHJddFBHBovzDSiU8yJTmZe6EFIWcCYq4FFzqSirJtFSYYGOogMY4jrkcojiJJjzPCnsZN4cCfpqhiKaaCz6UTUz0zpsgIty8BPtFbr7FCdcsXEMaCHZ1wRGE2nooJQmPFZpyOmSqql540UhNsfhVt27VVc5Qvj1nkQsQ/c70jg3RliuUt0U7mJpngHfCLC264/nskZOts3e8MmemrUvqWD8a9j4ULnVfGrlk3J3BFcE9rcxGMNuE154MpvfS1CjUfLDT4dR72elQDs+LZmd9KLRIXjETbyj9ull7TrKGiWd02956Z3T8SgfQHZSwFAhMl3Tre966dI1xP/VeScWG+bZ3xVdEXuOHxk0JsBa1VS8va1jptg8m3fZfkS4Q7G088n3XrB74xH8bdb/23D3d/ubxKiWQSFKuES3Ll4xpgAj/kUE0nc/PocWKUeQ3SZYAQappHRaLn+ksRZx+2OxqHLTnqLjqNW6o2B+c3Qz6368GX86+frz4fN3LkxGbIZJ5TrIpZ+W3WKzP2jvcwZ5v3eX+7dr72uA6QRQv3mVb8aw74OHg/b/Zdp/9nS6w7SJoB1W/Tbpq9rkkPGdnbaauqpX9tDrQpZ48wXaA+SR4HbZVaP678vLy3v3L69+8nAAQF9BtZEhPoyzJWZkgIrI0X0iwTE2uva+y+z/IHephZRAAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=a47f34b8939013101293fd18dd03d63a"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="Log">0e0ae8c2531003003bf1d9109ec587c8</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>5bc1bcc6531003003bf1d9109ec587d4</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>8</order>
+        <parent_ui_id>53b60144-84e2-4652-900f-a79403831325</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>a47f34b8939013101293fd18dd03d63d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>6519dad6-613e-4807-b94c-d0638ec8f75e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/91UXU/bMBT9K5af26hp6Rh9Q6VMlYCisrEHhCLHuWktOXZmOy3Q8d93nbghY2ii0x6mSXnxybnX59wP3+2oyOiEjlMep5x/GI/iwWCEX5rH2Uk8OAE+/nicHdMeVawAZEq9SiRsQCK0YbLymFC5xmMmbCnZ421A5w3K10JmBhSd3N33aMkM5nFg6GT36pd7LCGRLMXUEzpda8EBw98rbx94EbS9IddfgBDfp9Ym8zoGPQoPDlQGeFXOpIUeLZjKmNPmsUUMsGyh5AuwFsphNurJD1Y8YeqjgeflgJY4NP/aYxKq08CNBovGd63yfp9caQWk3++UtiPzuffCDbV91YDAjLvMr8wooVYd8haRF/KwS54Zo02HCuEcuKNnbFMGOaukmx7uIH63g+EhDkYHODjyDpriL0onNI4ejf1osFQGsVzLqlBXzfjQ1u/tq1lv0LM3R76y2G4o/Uj5GQkDk9+s9Xa5n4dzoWpF4afUnMn2xJwzIq2cr++OgoQCEyUFK0ssRFIavRF1MIotopXEQ5RLvcVLrVipiHFvLcIJZtE54mc1fMuM8DYvMQ0GP9fDmXyr/L2N0aA4qcviCZYbUbpTTLeBIM4Xu97J4eh3Ownjn3ewAGvZCjqdOZ19mt9cLBbX5DuZLuef59PTC7KcTb8sl7Or6WxClqiHOciIUFx4XZZk+HJwD+XaEEYKbV0fJTqBxSNpZYXCa4gFs8EGR+TaCO3/PkEdcG002i/IJVMoxZeUGNgI2Ea/Pl7/mLo/e0RvcIrqxXlvw/aBl2233mxheEjtPv1+v//aQzocjw97SdtlPmiX//dVvf8BlYAqY98HAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=a47f34b8939013101293fd18dd03d63d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="Log">0e0ae8c2531003003bf1d9109ec587c8</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>5bc1bcc6531003003bf1d9109ec587d4</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>11</order>
+        <parent_ui_id>f239caf6-3629-411d-a973-d4824ae55110</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>a87f34b8939013101293fd18dd03d63e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>5b4065c6-6d62-4141-9643-bd42f59b5b28</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/91UUW/aMBD+K5afAREo68obArqhtQWNrXuoqsg4l2DJsTPHoe1Y//vOiZNmHZpgmjRpUl785bvzd3ff+W5PRUTHdLThwYbzN6Nh0O8P8dvEQXQR9C+Aj96eR+e0QxVLAZlSJ6GEHUiEdkwWDhMq1niMRJ5J9nTr0UWF8q2QkQFFx3f3HZoxg3ksGDrev/plnzIIJdtg6jGdbrXggOHHyqsDr7y2A3LdBQjxOrU2kdPR71B4tKAiwKtiJnPo0JSpiFltnhrEAIuWSr4AW6EsZqOO/JiLb5j6rO94MWBJHKp/zTH03angSkOOhe8b5d0uudEKSLfbam1L5nPnhet7+2oAnhm0mV+YUUIlLfIDIi/kQZs8N0abFhX82XOHzzimCGJWSDs9vYLg6AoGp1QwPKGCM1dB1fxlZoVG69HAWYNtpBfLtSxSdVPZhzb13r7yeoXODlq+yHHckDlLOY94w8TrrX74WPvhUqhSkf8pNWeyOTFrjdgU1vV3T0FCionClGUZNiLMjN6JMhjFpr1E4qEXS/2Al+YiUT3GXWk9dDDrXSI+K+FbZoQr8xrTYPBzac7wa+HurQr1isOyLY6QcyMyO8F0O/DiXLPLnRwMf7eTMPp5B1PIc5ZAazKT+bvF+mq5XJHvZPZ5dbWYTj7NyfT9fPqBrCbr9Xw2RjcRVl5OVkaj9JTAo8htTmJtiN2KnEy1ikVSGOYqJgsLaY/MpUgEsktWHchxgcuu/PpQ/UMlf/Y4rtEd5UIcO4g68LqZwsHR+Acyr9PXe/vXHsjBaHTaC9ks6Uk7+r+v4P0PstdAnrcHAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=a87f34b8939013101293fd18dd03d63e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent display_value="Create Record">02f0b88cc3c632002841b63b12d3aeff</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>2de05916c31332002841b63b12d3aee1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>12</order>
+        <parent_ui_id>f239caf6-3629-411d-a973-d4824ae55110</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>ac7f34b8939013101293fd18dd03d63f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>06a75eb0-4dc6-48fe-968f-c5d964b50d79</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1W227bMAz9FcHPrmE3XdDmrWjXp16GruhLL4Ys0Ykw2dJ0cetl+fdRvqRdkwDFMGAYtryJIg8PD2kqd8tI8GgWTTNIPxxlUzbJJpP9NN0/PMiK6aTI9vmEAhxEcVTTCtDT0UJC3h3iqKHSB6M2Cq0VWriwWtL2drj4tL5gCyG5gTqa3T3EkaYGERyYaLZ8c+VaDbmkBUiMvwnZyGWf7b1MfwrewTxkeWtThgdCaRzBs4OaA+YrqbQQRxWtOXXKtNHMGY8GA5Rf1bJdeyxE7RAwCr7PVnxD9MM0+JWApTHo79bHfBCqN7OFEgyutBOq7i0dseFSSV/Vl30RQWIoqZdulBgt3iIe6EA5kBgYlZ8X6ul6THgm6q664VIqRuX6RJ0zovAObOgHYMcQKK+o1qKe59jdRnTByKVK5hIPSSnVEya1Yl4nlAXiCSpEkzO0n3bmW2pEqOICYTB41VWff/Uhb1/HwDjvi0YHy4zQ7hjhGhjIreJxRDmkRzsbnxUvje6m0r4aT7tQxgWyHTxSvfdpOuHH53unHy+uyHdyDcwbg7USUTMROBGO08kccLJHToxwAuUihbeiBmuJBdNgwx5ZxYuciR5uuTzBqcCQPEsCHKIkg8Nq9VgKY11uQCMVdCna3FH7ZWckRohKo7C9R/bozRzb2I7HkUo+UNlN4a0nIm8qAXNhz5XShHqnKtqVK1vSSSFKgTKYDYksoWWJGgUbJWyXSAm5WQhLhk1AnqhF344kcQrBGrBOzPFM3AKID1Mq24BplHKEURzumGgDTegK6teHrknEBD9NYr0OwhIcNPxUe0+L3003l5tr6f9A/OsD8YvPEVQ4RsisH6T43ZtpBDgTILndsqrG92hIkDdDguFNyn7Xm5RN0+73Z16mnudf9jC9+o+w/YkajYHixmbpjFtjaAN8lGrb5tn5AZGSCukNvKykoiXrL/a+JidKt4HrsGzeRyFarVYPPwDDZN++EAoAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ac7f34b8939013101293fd18dd03d63f"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>16</order>
+        <parent_ui_id>6fdfe35f-4102-4ef2-a756-aec5d1810d74</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>ac7f34b8939013101293fd18dd03d641</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>f70f46c6-cb1c-485b-8cf7-e3ed7d425f81</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Uy27bMBD8lUBnS6CesX0rYBjIoQmQFrmkgUCRK5sARakS5cQV/O9dSpTtPJoaqYGiQHXbJXdnZjna+84R3Jk7EXDiz/yEhX4YBoQE08jPkjDzAx5SAN+ZOIoWgDdrYGXNMd5Q2ZpE1yU5zyGMczfySeBGkAcuvYwTlwKLuT/1Cb+MPKGh2O2wjoumknR7Z8sxw9ZC8hqUM79/mDgVrRFJQ+3MuxdHeltBKmkGEgsXJWsLUPriaoE9TlUxVt+OMl7KMhgYc9s9FSaJR4aPTyYOPGlQHBAup7KBiVNQxaku660z13WLiRoov1Fyu7+xFkoPSgv61Igf2D8i5l4OKI3ZKezD1E5oHE4pGNxUWpRqyGiayXFypWwLdT1IMLOFnLZSH822bbAfVIayITEwzL+sy8fbEW8pVK/OspUlo3IfUa1rkbUaGvMcIKEfSkGrSqhVWtXlRvTFSKXwVhIDL5flI2I2YqU8ygxvDwdEvSXmF336jtbCiPiMbbB414tPv7cGd5BhCae95l5w2j8UXm1YLSr9CRtvwNLcTayNs/g9A7DZ4b2Peh6sLBQT/ZxeufTqcPIxt341eBfXA96pXJ8V/4K79euznLVrfDa7Tv+SXS2jf8yvv3MpCd5dU0cv3RuzOXIo2g1hvrWEhLzrSIJ7FjLiRpwlbjTNwZ0l09zFtTtLoizGxTvzhs321ur9s2Yf/A+gQAoaLgYSk5MnMjZYCpC8eWNE449gAdKNBdjv7rP9DX5C+u//Cj/jCn/4CQbjMQCLCAAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ac7f34b8939013101293fd18dd03d641"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <generation_source/>
+        <order>22</order>
+        <parent_ui_id>20a50f6f-8090-4580-9d8b-a4783b0e5e5c</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 12:34:52</sys_created_on>
+        <sys_id>daab35f0935813101293fd18dd03d60a</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>0fe45fe3-4783-4de4-9daf-e8beb570a4e7</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1W227iMBD9FZTngBwSKPDWbVWpD91KbdWXbmU5iQPWOpeNHS5F/PuOYydQSCmldLUr7ROKPZczZ84MflpaLLRGFoo8hIjTG5wh5LoI9ftuQBzfd/uBj/ze0LKthMQULEWaSywXGYWjKeFFfUZEAEchExkni0dzQ1oybb3AeTBhPMxpYo2enm0rIzlEkzS3RsutKxUac+JTDu4Xk5QFKtOhICvHe0DUetAoG4CXPyPIbMKneaiwuLZF55ImIYV0EeGC2lZMkpDINF/UJzkl4W3C1wcTlkiIZinjuWAvENrtKruIQlkB1Xf1JzYc6WONQUDxyxp9zVoDwQYqWtlr+xdlT7btQ7rp4KyA3JBGpODy4riczkdzdlVOXeBtJlkKLbZcRT/xuWElSHkRJ991i6wa4WODsvTN5RsCKwQQSzPVPNUN05rofpLO7irmr1hS4jKXPA0Ir7+IlDnzC6l4WVpRiCNGeYhZwlmiMsm8UFKhnMaQAccky1gyxlmeTlkZFWqJO2MOH52IpzPFBRsnHRKoyjsgItK5gvPL8viR5EyxcANhwNlWCSfgavJhEeQsk3jGwjGV6+yVVZjKGeE/m+6NuuoZKsuzVqUA8a9CVayJNlzhsi3KQOc8B7xTamhRHS9nLzjbO3u9rTnTbd1Qx+5qOHopXKm+tErJ2AeDq5xvlTJb/uItvGYz6N4nOkel5pNthwH62Haoh+dDs7M7FEokn5iJL5R+06y9J1nNxDu69fb+Z/SdtQ6gOzinAggUG7p1doXrHK3c60TScVnyodgqzxsyb93V4BoRG+WyOoeRrXcy2Xp/RLYOQujNde/Y+vbE2/5rlP3ZnTvY/95BayUEaRIyhWhTulAEYIl/FOAdLpddRHoo6kftARqittcboPYwHPht4p0NXB/RHu0FHSZpvFrtav5TsY58+23WdCgfjc5NJFUvwM2z6plzwoFB/zf94fNw0ELfLwLPX/dbh1vPwxx3Hc8Z9oeY0DETHCPsFwL+cITALM6gBHhpCvhSpe+OwDdj27oubVvnm7bHSfxBIXz1kjmgulfOu9UaYZefWw8Y9M8/YP7OPQ+AGIduY026SIu8ZGWKA16I8iInidCxjv5XeP4NUDAqEqwPAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=daab35f0935813101293fd18dd03d60a"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=947ff0b8939013101293fd18dd03d694"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=947ff0b8939013101293fd18dd03d694^sys_idNOT IN207f34b8939013101293fd18dd03d636,247f34b8939013101293fd18dd03d62b,247f34b8939013101293fd18dd03d633,287f34b8939013101293fd18dd03d62e,2c7f34b8939013101293fd18dd03d638,a47f34b8939013101293fd18dd03d637,a87f34b8939013101293fd18dd03d634,ac7f34b8939013101293fd18dd03d62f,ac7f34b8939013101293fd18dd03d631,e54cbd38939013101293fd18dd03d673"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">b1d21c2493945b101293fd18dd03d6b3</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>17</order>
+        <outputs_assigned/>
+        <parent_ui_id>53b60144-84e2-4652-900f-a79403831325</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>207f34b8939013101293fd18dd03d636</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>24fc908b-7240-49e7-93ff-8d6650d1dca0</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2UT2vbQBDFv0rRWRYrybJr30JKoNA20IRc2iBGq5G9dLWr7q7suMbfvbP6Y5vEoSX02Jv2rWbmzdMP7QPduqZ19l5fWStWKlh+ewwDobxGz/tAQY3BMuBalcIJrfJOCIMNyNZf0GMpbCNh93BS+FrI0uDQrQFDNQ5NsNw/u3K7BnMJBUoqvHNGqBWVi5JOFYMqXvCYp8ksTRhL3k/jYpYWcVKmgJDSe2Ph9Wju3adOCV917eeRbsdJ2pTeVszCAJ8cqhJpdAXSYhjUoEpw2uyOikEob5U8CWuhXL9xDU9W/KLeSZb5FyukHfkQx/GYD1GNKWnB8bbxBnvFQSHHCLVsa/Wl38OHjBW00p2F3Frqh4037V0Mlqq7td5+HQfeCNUtOFxKzUEeT+AohqJ1aP2HQYk1NcpraBoKJ2+M3oiumLzU0UrSIaqk3tJQT0oE3BuPKCOIbkj/0MkPYITf4jO1oeLeZgFW8Lyjito5Qysculjyn6031C84rJL3adALlhvRuCuas8HB9SF8ieQZjft9gmkWp+ViMl8s5pMpsTMBrIoJTDM2y4oqns+r6Fq3yh0O31vGUmQvEX5rm3/B/QKyKotZdpn76ewS9xeIfx325A+w+8/zl6wzxv7Dfg67sHkP7bBbN/zNrD96sPsJtuemRC4sGbn32sfxL+0vdgSA4OfSVpsffoWTdvgNtX3l4e8FAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">28dc4de7930c93101293fd18dd03d642</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>247f34b8939013101293fd18dd03d62b</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>8f62dd4d-092a-45c6-8677-f294b0280f66</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UXW+bMBT9KxPPBBkIrMlb1anSpG2V1qovW4UutkmsGZvZJmmG8t93zUcStak2rX3cC8LHvveeczimC3TrmtbZO31prVipYPntIQyE8hi+d4GCmgfLgGrFhBNaFT0QBhuQrd/AVyZsI2F3f0ToWkhm+NitAYM1jptg2T3ZcruGFxJKLrHw1hmhVlguGK4qAlW8oDFNkzxNCEku5nGZp2WcsBQ4pHhuKryayL371CPhi6z9PMTtNEkb5mnFJAz4o+OKcRxdgbQ8DGpQDJw2uwNiOLAbJY/AWig3KK7h0Ypf2DvJMn+w4qiRjnYclsVo1eSSFpTfNJ7ggDgo5WShlm2tvgw6vMm8gla6E5Nbi/1440l7FiOl6natt1+ngddC9QLHTakpyMMKHNpQto5b/2G45DU2KmpoGjSnaIzeiL4YudTRSuIiqqTe4lCflAioJx6hRxBdI/6hh+/BCK/iM7bB4oFmCVbQok8VtnMGJex7W4qfrSc0CBylFIMbeMBSIxp3iXM2fGS9D59H8iSNXZclSUpLqGZ5TuLZ/D3NZ8AqMiuzi7JkcZynizS60q1y+/33lpCU90+WPA/y65q9xR1YQFZlMcnO34F5fu4OnEn/y8FP/hB8/6n+MveEkP/BPw2+sMUQ4FFbP/yfc//gQz5MsENuGKfCIpE7j32c/th+Y4cBEPQU2mrzw0s4YvvftYTT/fsFAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">e4dc4de7930c93101293fd18dd03d65c</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>10</order>
+        <outputs_assigned/>
+        <parent_ui_id>53b60144-84e2-4652-900f-a79403831325</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>247f34b8939013101293fd18dd03d633</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>f239caf6-3629-411d-a973-d4824ae55110</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2UXWvbMBSG/8rwtWNkO06W3JWOwmBbYS292Yo51kciJkueJCfNQv77jvyRhDZlo+xyd9Yrn3Pe8/rB+8i0vmm9uzdXzsmVjpbfHuNI6qDh8z7SUPNoGVGjmfTS6LIT4mgDqg0X+MikaxTsHk4KXUvFLB+6NWCxxnMbLffPrvyu4aWCiissvPNW6hWWS4YnQUCkC5rSPJvlGSHZ+2lazfIqzVgOHHJ8byy8Hs29+9Qp8auuwzzU3TjJWBZspSSO+JPnmnEcLUA5Hkc1aAbe2N1RsRzYrVYnYS217zeu4cnJX9g7K4rwouC4Ix3iOB7LIaoxJSMpv22CwV7xUKkxQqPaWn/p9wghcwGt8mchtw778SaYDi4GS+JubbZfx4E3UncLDpfKUFDHE3iMoWo9d+HDcMVrbFTW0DQYTtlYs5FdMXqpk5XCQyKU2eLQQEoCNBhPMCNIblD/0MkPYGXY4jO2weLeZgVO0rKjCtt5iysculjKn20w1C84rFL2aeALjlrZ+Cucs+GD60P8EskzGvf7jOdFmrPFZL5YzCdTZGcCXFQTmBZkVlQinc9Fcm1a7Q+H7y0hOSMvEX5rm3/B/QIKUaSkuMz9dHaJ+wvEvw579gfYw+f5S9YJIf9hP4ddurKHdtitG/5m1h8D2P0E13PDOJUOjdwH7eP4lw4XOwRA0nNpa+yPsMJJO/wG1z7EEO8FAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">60dc4de7930c93101293fd18dd03d647</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>5</order>
+        <outputs_assigned/>
+        <parent_ui_id>8f62dd4d-092a-45c6-8677-f294b0280f66</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>287f34b8939013101293fd18dd03d62e</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>4b4c197f-5b6a-4c8c-95e5-9062624c561f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2Uy27bMBBFf8XQ2hb0sJzYuzSFgQJtA9RBNk0gjKihTZQiVZKy4xr+9w71cILGQYqgy+7My+HMvaMDHwLduLpx9lZfWSvWKlh8fxgHQnmNfh8CBRUGi4BpVQontMpbYRxsQTb+4kNjhUJrRys0W8FwtNSNKqmgFLaWsL97q45thCwN9pNrMNTfoQkWhz+u3L7GXEKBktqtnBFqTc9FSSceAY/nLGZpMkuTKEoup3ExS4s4KVNASKlueHg9BBl9bpXxqwn9PNLtMEmb0tuKo3GAjw5ViTSag7Q4DipQJTht9ifFIJQ3Sj4JG6EctQt88aMVv6h3kmW+kCNlZNhdno55v8BOZhtNS7upvcFOcVDI/g3TsqnU1y6HXz1yaKQbVk9KY6kf1t60d9Fb4quN3n0bBi6FagP2l1IzkKcTOFpD0Ti0/sOgxIoa5RXUNS0nr43eivYxeanCtaRDyKXe0VBPVQjMGw9pRxAuSf/YyndghE/xhdrQ485mAVawvCWQ2jlDEY7tWvKfjTfUBeyj5N02qMAyI2p3RXO22Ls+jl/i+4zcwwE4u8ziGCdpOYfJNJ1eTOZJWkziOcR4wTnOeBZeE6fueLxvoijF6CXY723zL7ifQ8azOMrOcz+dneP+DPGvw568Abv/PH/JehRF/2F/DruweQdtn60d/m7WHzzY3QTbcVMiE5aM3Hrt0/CP7i/2BIBgz6WdNj98hCft+Bt3Esz/GwYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">fdd21c2493945b101293fd18dd03d6b8</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>20</order>
+        <outputs_assigned/>
+        <parent_ui_id>20a50f6f-8090-4580-9d8b-a4783b0e5e5c</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>2c7f34b8939013101293fd18dd03d638</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>6aa2a5e8-9bc6-42ef-973a-97af1e5751ed</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51Sy27jMAz8F50Tw4/W2+RWYFGgh90CbdHLojBoiU6ElSVVj6Rew/++VOykRY892RySwxmRIzMx2Bj8s7n1Xu402/55XTGpE0b/I9PQI9syGbD3bMUOoGKKx/G6LCveQreu67xYX/3g9RpEl6/b65u2FUVRV5sqe0RunPDTRK1CeqtgePk+A99LJRwuIi040hbQse34JRUGi42CFhUNWhioXwoKi43oNkW+4VVZV2WelzdXRVtXbVGKClDUVHfuvF9Mf3mDxE6hu/DSJ6ko8xXD94BaIA3qQHlcsR60gGDcwLbBRQIcgnjQarhU7KUORMdS7buX/4i7yPNU2CE54jgnL2GzPOQM872RHB9skEbPSIBWLT3cqNjr37P8tALsIKpwXgEh0RMf2qQ5qVgkdU97c3w8D7yT+uRvSSrDQV0iCMHJNgb0aQ2osCeipgdrpd411pmDPDWTlj7bKQqyTpkjDU3nlgFPwjN6IsjuCP95gl/AyeTiF9FQ83Ry37zFNHf2sShuZtNU4LmTNtwS3QEXcdNruteZyc+HIZBLTwOfE3Z/vvKUGGjJkn+Gjsb9TVI/sOk/1SkaYS8DAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">7dd21c2493945b101293fd18dd03d6b5</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>18</order>
+        <outputs_assigned/>
+        <parent_ui_id>24fc908b-7240-49e7-93ff-8d6650d1dca0</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>a47f34b8939013101293fd18dd03d637</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>20a50f6f-8090-4580-9d8b-a4783b0e5e5c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51Sy27jMAz8F50Tw4886twKLAr00BboFr0sCoOW6ERYWdJKclKv4X8vFTtp0WNPNofkzFDkwEwXbBf8i7n1Xu412/15WzCpI0b/A9PQItsxGbD1bMGOoLoYD0OOxTorRLncluV2uco3xRKwqZewWqebdd1k222TPCM3TvhxpFYhvVXQv/6cgR+kEg5nkxYceQvo2G74lgq9xUpBjYqEZgbql4LCrBRNmaUlL0gwT9P8ZpXVm6LOclEAig3VXTrv56G/vUFkp9BdeekTXeTpguF7QC2QhBpQHhesBS0gGNezXXAdAQ5BPGnVXysOUgeiY7H23cv/xJ2laSxskCbiOCWvYTU/5ATzg5Ecn2yQRk9IgFrNPdyortWPk/24AmygU+GyAkI6T3xoo+foYrbU/D6Y0/NF8E7q83xzUhkO6hpBCE7WXUAf14AKWyKqWrBW6n1lnTnKczN5aZO9oiBplDmRaDy3BHg0ntATQXJH+K8z/ApOxikeiIaax/P01b8u6k5zzI6raWgq8NxJG26J7oizufEt3uvE5KfDEMilJ8GXiN1frjwmelqy5F+hk3F/o9VPbPwA9+SREy8DAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">28e2f24c93dc97101293fd18dd03d696</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>15</order>
+        <outputs_assigned/>
+        <parent_ui_id>f239caf6-3629-411d-a973-d4824ae55110</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>a87f34b8939013101293fd18dd03d634</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>6fdfe35f-4102-4ef2-a756-aec5d1810d74</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51Sy27jMAz8F50Tw4/W2+RWYFGgh90CbdHLojBoiU6ElSVVj6Rew/++VOykRY892RySwxmRIzMx2Bj8s7n1Xu402/55XTGpE0b/I9PQI9syGbD3bMUOoGKKx/G6LCveQreu67xYX/3g9RpEl6/b65u2FUVRV5sqe0RunPDTRK1CeqtgePk+A99LJRwuIi040hbQse34JRUGi42CFhUNWhioXwoKi43oNkW+4VVZV2WelzdXRVtXbVGKClDUVHfuvF9Mf3mDxE6hu/DSJ6ko8xXD94BaIA3qQHlcsR60gGDcwLbBRQIcgnjQarhU7KUORMdS7buX/4i7yPNU2CE54jgnL2GzPOQM872RHB9skEbPSIBWLT3cqNjr37P8tALsIKpwXgEh0RMf2qQ5qVgkdU97c3w8D7yT+uRvSSrDQV0iCMHJNgb0aQ2osCeipgdrpd411pmDPDWTlj7bKQqyTpkjDU3nlgFPwjN6IsjuCP95gl/AyeTiF9FQ83Ry37zFNHf2sShuZtNU4LmTNtwS3QEXcdNruteZyc+HIZBLTwOfE3Z/vvKUGGjJkn+Gjsb9TVI/sOk/1SkaYS8DAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">20dc4de7930c93101293fd18dd03d64a</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id>4b4c197f-5b6a-4c8c-95e5-9062624c561f</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>ac7f34b8939013101293fd18dd03d62f</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>5922fb9d-6889-4c41-b265-a1617fc02fa9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51STW/bMAz9Lzonhj/StM6twFCgh65AV/QyFAYtUYlQWdIkOaln+L+Pip1s6HEnm4/k43siR2b76PoYXu19CGpv2O7n+4opkzD6H5mBDtmOqYhdYCt2BN2neBxB8rubosB1JWpYb6rN7bouq3Zd1FDgrZS4lTfZC3LrRZgmahUqOA3D2/8z8IPSwuMi0oEnbRE9241fUnFw2GhoUdOghYH6laCwqIWsi7zmVbmtyjwv7zZFu63aohQVoNhS3aXzcTH95Q0SO4X+ykufpKLMVww/IxqBNEiCDrhiHRgB0fqB7aLvCfAI4tno4VpxUCYSHUu1n0H9Ju4iz1OhRHLEcU5ew2Z5yBnmB6s4PruorJmRCK1eerjVfWe+z/LTClBCr+NlBYT0gfjQJc1JxSJJ/jjY08tl4IMyZ39LUlsO+hpBjF61fcSQ1oAaOyJqOnBOmX3jvD2qczNp6bK9piCT2p5oaDq3DHgSntETQfZA+Lcz/AZeJRdPREPN09l986tPc2cfi+JmNk0FgXvl4j3RHXERN72ne52ZwnwYArkKNPA1YY+XK0+JgZas+L/QyfqPJPUvNv0Bq25WGC8DAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">64dc4de7930c93101293fd18dd03d64c</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>7</order>
+        <outputs_assigned/>
+        <parent_ui_id>5922fb9d-6889-4c41-b265-a1617fc02fa9</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:48</sys_created_on>
+        <sys_id>ac7f34b8939013101293fd18dd03d631</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>53b60144-84e2-4652-900f-a79403831325</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VTW/bMAz9K4HOiWE7cZbk1nUoMGBrsaXoZesMWqYTYbLkSXLSLMh/L+WPNliyDwy9DNgteiIf+cineM907ara2Vt9Ya1YKbb4dD9kQnmMfu+ZghLZgnGtcuGEVmzINiBrj+33yTyOi2yej6az2Xw04ZNolMXTZATRNHpV8DAuYB4Ih2WQ1VYotCk3xMJBCrc7HD7XYTjOo8FoUGrrBv3dl+sPL0QdE7XVJW7X8ExPCnJhKwm7u39eCF8LmRvs1laBoW05NGyx/+HK7SpMJWQoSe/SGaFWlC5yOs0hKZIoTPg4no7jMIxnkyibjrMozseAkynF9YmXRy44YwxfhCDb02uT+17icMjwwaHKkeoVIC0OWQkqB6fNji2cqQkwCPmNkruniLVQjtiYj32w4jt6pjD0kQWSMI7t7dMx7dbawnytBcebqumtQRxkssvhWtalum4leENgAbV0vSEIqS3xYeWb9m10PRXLtd5+7AteCdUI7C6l9kvpT+BoDFnt0PptoMSSiNISqoqGk1ZGb0STTL2UwUrSISik3lJR/w4D4L7xgGYEwRXhbxr4DozwKt4TDSXTBm1qyQ9Vr60pzg7NVNJvte+n1dcpSdthUECbdkFlNtg1fRievve0AZ4f/WVnvsHr1q12sESzoUmfPqtfhb6EcYsQimjOo/PGhfE54w7eNcipfXudP/Fw9BsPd8gfmThJ/nv42MO+zQys4Gnz3SE6/4/w1ya+92ZtS9jWQzlyYamTW4+97b9t/mJHWxf8GNpq89VreMYOjyHBOYAlBwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">294cbd38939013101293fd18dd03d672</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>23</order>
+        <outputs_assigned/>
+        <parent_ui_id>20a50f6f-8090-4580-9d8b-a4783b0e5e5c</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 12:37:33</sys_created_on>
+        <sys_id>e54cbd38939013101293fd18dd03d673</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:20</sys_updated_on>
+        <ui_id>b4c87f51-cd95-4e36-bcbc-73c8251b18e5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1U227TQBD9FbTPSbSO7dzeqqJKSEAlWvUFKmu8O05WrHeNd500RPl3Zn1poyYIBDzyYnnO3M7MHPvAbOOrxrt7e+WcWhu2+vw4YsoEjN4PzECJbMWENVJ5ZQ0bsS3oJmCHAy8wSQuMx8l8QQ+JyXgpoRjjIsc8nXNIcD65to3xx+OXhvNYcsqXylUa9g9/WUZslJY19pQrqImpx5qtDq9cfl9hpiFHTd3ufK3MmtKVJGsJaZFGPBXxdBZPOZ8ukiifxXk0lTFgMqO4IfH6ZAMXlhKaEOSG8raWgcuUjxg+eTQSqV8B2uGIlWAkeFvv2crXDQE1grw1ev8csVHGUzUWYp+c+o6hEuchskAaTGDnfTazfqkdLDZWCbytWm4t4iHXfY6wuinNx26EcA4soNF+OAchjaN6WAXSgUbPqbjb2N2noeGNMu2AvVNbAfrZAk9ryBuPLlwDNZZUKCuhqmg5WVXbrWqTiUs5WWsyJoW2O2oaNDgBEYhPaEcwuSH8bQs/QK3CFB+oDCXTBV3mRK2qYba2OTu2W8m+NYFPN18/SdYtgwK6tCtqs8We9HF0rvWsBV4Ef67dfyTDgkMRLUV0WYYQX5Lhm/ctci7GgfVPFBn9QpE98luSTNP/ijxVZKCZg1Mia/+gVC58338syccgva6F6zQkUShHTO4D9m74SwfHnq6uxCm0s/XXMMMLdvwBU1dJlO8FAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=947ff0b8939013101293fd18dd03d694"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=947ff0b8939013101293fd18dd03d694"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_947ff0b8939013101293fd18dd03d694"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_947ff0b8939013101293fd18dd03d694</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:47</sys_created_on>
+        <sys_id>ac7ff0b8939013101293fd18dd03d6c1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Table Name</sys_name>
+        <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name>sys_documentation_var__m_sys_hub_flow_input_947ff0b8939013101293fd18dd03d694_table_name_en</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 08:11:47</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_947ff0b8939013101293fd18dd03d694</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 08:11:47</sys_created_on>
+        <sys_id>e07ff0b8939013101293fd18dd03d6bb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Record</sys_name>
+        <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name>sys_documentation_var__m_sys_hub_flow_input_947ff0b8939013101293fd18dd03d694_current_en</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 08:11:47</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_947ff0b8939013101293fd18dd03d694"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_947ff0b8939013101293fd18dd03d694"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=270152000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from>f64cc4e3934493101293fd18dd03d675</copied_from>
+        <copied_from_name/>
+        <description>AegisLoop | Closed-Loop Service Resilience. This flow will evaluate newly created incidents, identify recurring failures affecting the same application CI, and support business-impact-based prioritization and Problem Management escalation. Designed for the MedSure ColdChain Logistics demonstration scenario.</description>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>aegisloop__incident_recurrence_detection__impact_scoring_v12</internal_name>
+        <label_cache>[{"name":"Created_1.current.cmdb_ci","label":"Trigger - Record Created➛Incident Record➛Configuration item","reference":"cmdb_ci","reference_display":"Configuration Item","type":"reference","base_type":"reference","parent_table_name":"incident","column_name":"cmdb_ci","usedInstances":{"5223cbaf-6601-47c6-adf0-b58bbd116393":[null],"2e3513d9-7997-4263-aefb-a45065bf177f":[null],"06a75eb0-4dc6-48fe-968f-c5d964b50d79":["cmdb_ci"]}},{"name":"2e3513d9-7997-4263-aefb-a45065bf177f.Count","label":"9 - Look Up Records➛Count","reference_display":"Count","type":"integer","base_type":"integer","usedInstances":{"f239caf6-3629-411d-a973-d4824ae55110":["condition"],"24fc908b-7240-49e7-93ff-8d6650d1dca0":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created_1.current.business_service","label":"Trigger - Record Created➛Incident Record➛Service","reference":"cmdb_ci_service","reference_display":"Service","type":"reference","base_type":"reference","parent_table_name":"incident","column_name":"business_service","usedInstances":{"871d5562-ef7c-4019-8aee-5ae27123688c":["business_service"],"b78bc0ec-bfb9-40a4-a776-6a28d541c5ed":["business_service"],"06a75eb0-4dc6-48fe-968f-c5d964b50d79":["business_service"]}},{"name":"5223cbaf-6601-47c6-adf0-b58bbd116393.Count","label":"1 - Look Up Records➛Count","reference_display":"Count","type":"integer","base_type":"integer","usedInstances":{"8f62dd4d-092a-45c6-8677-f294b0280f66":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"afc8511e-3d9a-4347-923b-19a1e7ffe6f5.Records","label":"4 - Look Up Records➛Service Records","reference":"cmdb_ci_service","reference_display":"Service","type":"records","base_type":"records","usedInstances":{"5922fb9d-6889-4c41-b265-a1617fc02fa9":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"0fe45fe3-4783-4de4-9daf-e8beb570a4e7.Count","label":"22 - Look Up Records➛Count","reference_display":"Count","type":"integer","base_type":"integer","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created_1.current.sys_created_on","label":"Trigger - Record Created➛Incident Record➛Created","reference":"","reference_display":"Created","type":"glide_date_time","base_type":"glide_date_time","parent_table_name":"incident","column_name":"sys_created_on","choices":[{"order":0.0}],"usedInstances":{"5223cbaf-6601-47c6-adf0-b58bbd116393":[null]}},{"name":"5223cbaf-6601-47c6-adf0-b58bbd116393.Records","label":"1 - Look Up Records➛Incident Records","reference":"incident","reference_display":"Incident","type":"records","base_type":"records","usedInstances":{"6fdfe35f-4102-4ef2-a756-aec5d1810d74":["items"],"6aa2a5e8-9bc6-42ef-973a-97af1e5751ed":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created_1.current.sys_id","label":"Trigger - Record Created➛Incident Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"incident","column_name":"sys_id","usedInstances":{"5223cbaf-6601-47c6-adf0-b58bbd116393":[null]}},{"name":"6aa2a5e8-9bc6-42ef-973a-97af1e5751ed.item","label":"20 - For Each➛Incident Record","reference":"incident","reference_display":"Incident","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"Created_1.current","label":"Trigger - Record Created➛Incident Record","reference":"incident","reference_display":"Incident","type":"reference","base_type":"reference","usedInstances":{"bf64d01b-4b19-4cee-9a27-93ae606e62cd":["record"],"871d5562-ef7c-4019-8aee-5ae27123688c":["business_service"],"b78bc0ec-bfb9-40a4-a776-6a28d541c5ed":["business_service"],"615ad099-fe07-49f9-9284-536163bf0a46":["record"],"06a75eb0-4dc6-48fe-968f-c5d964b50d79":["first_reported_by_task"],"41010a1d-f887-4433-83d5-affa7027daaa":["record"]},"attributes":{}},{"name":"Created_1.current.business_service.sys_id","label":"Trigger - Record Created➛Incident Record➛Service➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"cmdb_ci_service","column_name":"sys_id","usedInstances":{"afc8511e-3d9a-4347-923b-19a1e7ffe6f5":[null]}},{"name":"5922fb9d-6889-4c41-b265-a1617fc02fa9.item.busines_criticality","label":"6➛Service Record➛Business criticality","reference":"","reference_display":"Business criticality","type":"choice","base_type":"choice","parent_table_name":"cmdb_ci_service","column_name":"busines_criticality","choices":[{"parameters":{"name":"cmdb_ci_service","dependent_values":[""],"dependent_values_map":{"":"1 - most critical"}},"image":"","sequence":1.0,"used":false,"selected":false,"label":"1 - most critical","reference":false,"rawLabel":"1 - most critical","missing":false,"value":"1 - most critical"},{"parameters":{"name":"cmdb_ci_service","dependent_values":[""],"dependent_values_map":{"":"2 - somewhat critical"}},"image":"","sequence":2.0,"used":false,"selected":false,"label":"2 - somewhat critical","reference":false,"rawLabel":"2 - somewhat critical","missing":false,"value":"2 - somewhat critical"},{"parameters":{"name":"cmdb_ci_service","dependent_values":[""],"dependent_values_map":{"":"3 - less critical"}},"image":"","sequence":3.0,"used":false,"selected":false,"label":"3 - less critical","reference":false,"rawLabel":"3 - less critical","missing":false,"value":"3 - less critical"},{"parameters":{"name":"cmdb_ci_service","dependent_values":[""],"dependent_values_map":{"":"4 - not critical"}},"image":"","sequence":4.0,"used":false,"selected":false,"label":"4 - not critical","reference":false,"rawLabel":"4 - not critical","missing":false,"value":"4 - not critical"}],"usedInstances":{"53b60144-84e2-4652-900f-a79403831325":["condition"]}},{"name":"20a50f6f-8090-4580-9d8b-a4783b0e5e5c.item","label":"18 - For Each➛Problem Record","reference":"problem","reference_display":"Problem","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"afc8511e-3d9a-4347-923b-19a1e7ffe6f5.Count","label":"4 - Look Up Records➛Count","reference_display":"Count","type":"integer","base_type":"integer","usedInstances":{"4b4c197f-5b6a-4c8c-95e5-9062624c561f":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"06a75eb0-4dc6-48fe-968f-c5d964b50d79.record","label":"12 - Create Record➛Problem Record","reference":"problem","reference_display":"Problem","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"2e3513d9-7997-4263-aefb-a45065bf177f.Records","label":"9 - Look Up Records➛Problem Records","reference":"problem","reference_display":"Problem","type":"records","base_type":"records","usedInstances":{"20a50f6f-8090-4580-9d8b-a4783b0e5e5c":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"6fdfe35f-4102-4ef2-a756-aec5d1810d74.item","label":"15 - For Each➛Incident Record","reference":"incident","reference_display":"Incident","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}}]</label_cache>
+        <master>true</master>
+        <name>AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">947ff0b8939013101293fd18dd03d694</parent_flow>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>1dce06b493d813101293fd18dd03d6d8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_variable_value action="delete_multiple" query="document_key=1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=1dce06b493d813101293fd18dd03d6d8^sys_idNOT IN5dce06b493d813101293fd18dd03d6d9"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>1dce06b493d813101293fd18dd03d6d8</id>
+        <name>AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>5dce06b493d813101293fd18dd03d6d9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=5dce06b493d813101293fd18dd03d6d9"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=1dce06b493d813101293fd18dd03d6d8^sys_idNOT INd1ce06b493d813101293fd18dd03d6f2,d9ce06b493d813101293fd18dd03d6db"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</model>
+        <model_id>1dce06b493d813101293fd18dd03d6d8</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_1dce06b493d813101293fd18dd03d6d8</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d1ce06b493d813101293fd18dd03d6f2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=d1ce06b493d813101293fd18dd03d6f2"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</model>
+        <model_id>1dce06b493d813101293fd18dd03d6d8</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_1dce06b493d813101293fd18dd03d6d8</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d9ce06b493d813101293fd18dd03d6db</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=d9ce06b493d813101293fd18dd03d6db"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=1dce06b493d813101293fd18dd03d6d8^sys_idNOT IN11ce46b493d813101293fd18dd03d621"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>11ce46b493d813101293fd18dd03d621</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VY227bOBD9FUFPu4AD6GLHcd6ycYoaaBvAdrcPQSBQEmkTS5OuRCn1Fvn3DnWxZV0cO1Ja5yWAOAx55vDMGdIPP3WGXMz0a32OXIb1nk65xAFHbL5ZYxiWatjhaKViK8R9JEWw0a9lEOGeTgKxmuPVmiEJkwliIQyKwMeBfm329BixCM824cSHleD/k2WyNfUsDN+Ue9THXMKQT0NYbPNvFpnsIt6SMj/AXL9+eOzpaxTAWlLt87MUomozj3hoZGHDs03bsgzDuuqb7qXtmpZvI2wYsGA58RI4WZP/LjP8Q2LuY3+bdIWaACP/nrPNdsYSmE1pWKEfIf0fVr8y1DyCAbuH09j208moSIe9paAevl9LKng6kuJMg4JFK/4lxa9IxARFTOYkwkgUwnp4rSArEBkiMluKp2m+4QfKk+yyIBMeYtsvJGVA3UjiUBFOKAPqnZSbUERBgn56d3s/HTvfbua3H++mzvRuNp9Obud3Y/05ycv5HqkVU4QZFidN53l78h8oZuoAebRyAU1PD72AruWNJ2mcS+y5t5PtreA+TVipSNfLQ+G+dPPsD2nXMBrV6xV2zBUcLkUggeEULMRm85vpfPZtMv948+lifPf5/mQFX14i5GPUoGCXFBRc5KAGpKyho5jnIS1nI8eIuW8Yf0jOmRe9Vs0r4WM23i2nQ3CxAH1Tvo6kYusJcRk6UjjI950Cj2oqYHpJ3mluVY2/rO4g4rCEsz2hqsYTIreMfqIhJPAAFTrD36P0GC7ArkhOXrIDTCefsh2mEdcEnCz80bwoAO6kllsgmazQIqMcFmTYkwWVkK9h8eszDUPKF4UkmjAknFUgbHcH8Wl5wimUsCWWxy7Lv3okcYnbUg87ufJNkxAXE8sYqro3DdslpjE0Boj4tmF4VqHyq2AaUcqSYN7EAU6r/zCRKjtCiWWKM/BGsVaOklG8r8GcBCWRzGZuu4FmdgTNUtBKdmmf5JdbWabD4311Hkqt41sD8mME/+Efa5tqwhH+SJh4Aqtu740u8v5bBCLiftmd1BYa5dpuhvZXRuffb+eTRAT4MJ79GefkkLtDyWWN+KYDb7SJ6Y5wHxtgiTa4oTsYjVwPWYQML4fYMkveuINRi+1deOIL4ovr1Nvkj7XCiev0doIztgBYccmTAbb3x0yYte6Yxt6HDz4tMXcAauAw5XQVO1wweErnsW6rvbJ1vKvvthVPrkbewBwOvSG8gaDiSR+7yOxbAzQaXtpXg1LFV6AcgilrmPktL6NwEyZAGtzgaxo6r0f/W8o2xFKqdtS6h3O49CZLoHTPQuNUp6QlHiMC7YvgF5PdPG2GoR8mr+U3aubHgFLHrv1WVK6Qy8rlApD8A+N7SNSVtYGzs3udlRQV7+fa+nWG+1eDEbHr/YiM6vxoB6YZ5tnfRY6sn7ixEusuJcfqP64to8ZbxCskXJJJ8Xpx4P7TFSlm56RYb0eK3frOlddi45P0NWDfUb9LLiEdNj0FATuCFL18LDQIaLCnRomW/aaJfc3daHKJgWEGd23YX1Ng2pr4gR5TRbbV9x/Fld7tK60PhrXsanZ+Xa2km27f1tgfosHAbrhpj8pv6zpAL+A9+x53cs3EdSV4sNGdtm55zdpWV5DsviKObGKdZl3fydplXdvLXsq6fZc69MtADYoz7T+PvwBbirzS5R8AAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=1dce06b493d813101293fd18dd03d6d8^sys_idNOT IN55ce46b493d813101293fd18dd03d61a,55ce46b493d813101293fd18dd03d61c,59ce46b493d813101293fd18dd03d616,59ce46b493d813101293fd18dd03d61d,5dce46b493d813101293fd18dd03d617,5dce46b493d813101293fd18dd03d61e,d1ce46b493d813101293fd18dd03d617,d1ce46b493d813101293fd18dd03d61e,d5ce46b493d813101293fd18dd03d618,d9ce46b493d813101293fd18dd03d614,d9ce46b493d813101293fd18dd03d619,d9ce46b493d813101293fd18dd03d61b,ddce46b493d813101293fd18dd03d615,ddce46b493d813101293fd18dd03d61c"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent display_value="Create Record">02f0b88cc3c632002841b63b12d3aeff</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>2de05916c31332002841b63b12d3aee1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>13</order>
+        <parent_ui_id>f239caf6-3629-411d-a973-d4824ae55110</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>55ce46b493d813101293fd18dd03d61a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>871d5562-ef7c-4019-8aee-5ae27123688c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/9VUTW/bMAz9K4ZP2+AYdj7cOD11LQoM6FpgLXppG0G26ESALHuSnDQL8t9HWXaa9QPdgF3qk0XyUe+RFO+2Pmf+zE8YRGkaJ/koHo2GUTScjuMsGWXxkI0oxJkf+JKWgJErKhrQeG5/0FCrKhNQ3jdRNGLbbZTQowlk0WDM8mQwnhYwSJNpMcgnLE3G2SRiR2moIK8U2+3mGtSK50ByxQ3PqeBm4xLF8wZ9mtCigNwAc9ZJFM1ZtZaGl4iptCE1KLKsGtWhIvzmoNFPEUT2sTZEu5ghcmdc14Jubj+whHzJBVMg/dndQ+DXVGF7DCh/tn3m+tv+CpqBwNBzDoLpVxpuNrU9GyixdgaIGwBnv+jAN53Tu+2cWCNLKg58eDQgGSCbggoNgV9Syaip1MafGdWgQQFlV1Js9hFLLg0m9W3so+a/8Po4idrPRheAInNwEfsj6ZrrzMUZNfQa8+emUV1ovqywYdqVh0FBG2FOD20u4Ko2vJIOYigOSIeuRFPKS1ccf5+gnyW0YNsJg9qqtfyduOJ6Wa1/9CTPuWzr0gkVFQ7O/kSNUTxrjKWz9QEnE/OQktY1lwuCw7riLRiplOFC4CEsRLXGOzVfyJDmlneItaXhOdrPWvMtVdyK+I5pELwLfL3Rp4Jq/SQFa0h+NpaJE9ZJIG0V2hKQdigsGMe9Nid41Qr2xJ2xJf1yfu2sW9efSFecHogMsE3Sax+B98UbHtu7eFmjJqLxwcG7GVZUeW2k8txj8SSsvUcyjMdxmqSEwoJrQaLwa6O5BK2/tdmvW8inz8f30mZQoLGnfQaXL8Qe5Y2d7k9x4OE7Dryh5WkxHW8HC9t4pL7bBf1+jSGavPn+YPz03A7K/LRjX9InWUefdNXBRuLJTsrL/dZL9ZxW7+Qw9h8XyftC+kVy076Z14X1u+S57eIQ6106R7dDov+1Q6YfaXt0Mj78+nhjaewefgOJvfIOgwgAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=55ce46b493d813101293fd18dd03d61a"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>16</order>
+        <parent_ui_id>6fdfe35f-4102-4ef2-a756-aec5d1810d74</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>55ce46b493d813101293fd18dd03d61c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>f70f46c6-cb1c-485b-8cf7-e3ed7d425f81</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVwW6jMBD9lcrngEwgNMlt1ahSpW4rtatcuhUy9pBaMoY1pm0W5d93AJNEadVNtb1Ey80zHvu9xxvPQ0OkIHMSgaDBLIh5GIThmNLxNArSOEyDsQgZQEBGRLMccKcBXhiB62em6jbQNHEmMggnmRcFdOxFkI09dj6JPQZ8IoJpQMV55EsL+WaDdUJWpWLrpSvHCH+SShjQZP7wOCIlM3iTBUPmzUHqWKiKpaBw692A9RC7XZftWhS8zkHbRA7Ba1e5cJmzqwVmsKiFE9ARgVcLWgACyZiqYERypgWzhVmTuTU1BgwwcavVervjSWrbE83ZayV/480RbfdlgMy4E2G7TJxAfThbMMvu8WRua7PVq5Acql4TARmrlb3Yj/UbbksrC92XWJaqobpQda5vekXI9oC9/1FXCALKlmeLvKeV3T8VL3cDyEupO0kcRVVwprYrZq2RaW1bOA0BBZ3GOStLqVdJaYpn2RUjlNxfKVz4mSpe8M5KrrTPeIvbR1WZf4nxRRdeMiNbEt/xGCzejEi1ri4Uq6odFdQw+VW3SHpijkLSqdBJkHROaIu5kaX9hlc9gwO+GblmSCcfOYzPdobaO3PXEFJz2Sn3xutXu8znPH8EosHzP7o//T5CZ/s3sev92rObPuFMP/ky009PyfSOxsm7/m9ep+MPX9M9J3X2rvZ8jqbFa37WlIaiaWiMbz6k1IsEj71omoE3i6eZhyNgFkfpBIfAzO8f4PfGwL8d9rluOoLz0E2XEpSo3hFhaCXIkYWFpBfloJ1c8mzpkts58mU9FcS0+06os/6bcfL4Bzb7gu5dCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=55ce46b493d813101293fd18dd03d61c"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>8f62dd4d-092a-45c6-8677-f294b0280f66</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>59ce46b493d813101293fd18dd03d616</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>afc8511e-3d9a-4347-923b-19a1e7ffe6f5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VXXWvbMBT9K8HPxthNmnZ9GymFQT+gKX3pipAlORFTZE+S06Yh/31XluyYxOkSlkLLHnW/dO7VObL8tAw4DS6C82wQxzg5PT+L434/jofDPsFJmvaHJI3TQRqEgcQzBpEGp4LBco5FaddkRlNEONJMzTmxHsp1IfDi0QeMGweZckEVk8HF03MYFFhBRcNUcLHccO0LSeCUCQh98Jg2IJpF0SxR5XO263Za79Y5ckUtlDgM2KthkjLAkGGhWRjMsKTY5GrRWBTD9E6KtWHKpYGKgQ1+1fwN9j2PbVzGoCvCnK9ZIj8jZ84uscFjo0piSuVDyTSHoWk3D8oyXAozattcwF1heC5dimvbZeeinMlbN46gKVAfCVhKDSBYYRu1yH0b2Xiav9zXKK+4rGbinSInWDQrbIziaWksnmXABJtBITTDRcHlBBUqn/MqGbDMoomARZSJ/AU21XwiI0ws8AjmiqMrsF9W5kesuO3iBspAMgDiAhiC3BHqvFTVKOeIiFJXDoWldrWCVRjohR4JrPW6cxg5+l1a3G4OvmPkhmZTiOKF+Q4l5sw3twr3UsVpvKYcySXlFoVuSQPQIE5/lpBMl8sRkMYwipKIlArma6K01FwyrWvtRC5htdoW0b+UOqbsqp5r2Y3aTXcNwgtwy3bdVcALMDmaAKGPryRB2PzzKfBwTbkR/EVY5Oxdkp2u+aRzZZCbZUtZ2wI5mOd7QKh5fmeZ2UsXu1B5mmecCdr1nbmyjo3vzMn/+Z35lCQHQBS50+NSwD1qaQxAP4r98ftX7LcNnlX0an1VrA1rsq0B3DN57+1gJewBp1bCGPbuPTg8HRDr+76izOZdXxu9APpHE0D/5DgCWDZtNoPsmHn9TrSnWce/2Xi8GQ8UbCUkqy6BHbRncuieJ6ttAfcPUnCbbM5zuYNzR35Q7lBk+JFXwBRS/X7I6Re9cDphZr17HUVz84LFry6/ZxyqD6pq7wMep4N3ZTtM1hIFpSDFNBxe+3WabF8gycF3xx4g6jnc4NfefYOiE5q/P0DibFIdSvsC+dFYPbsHR3wpftpPaAKP2J3iS0Ln/RI/c8dTwPMfp9JvKrYQAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=59ce46b493d813101293fd18dd03d616"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>21</order>
+        <parent_ui_id>6aa2a5e8-9bc6-42ef-973a-97af1e5751ed</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>59ce46b493d813101293fd18dd03d61d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>ab7215aa-20bb-43f3-9401-f505ae1129ce</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVUU+kMBD+K6bPy6bAsrL7ZtyYmHia6MUXz5ChHbRJKRwUdY/sf78Byu5GPU9zvpjjgaQznen3fXxDb1qmJFuyGUruL/y5CP0wDDgP4pmfzsPUD2QIiD6bMAM50s4KRVFJWj+AbrpA284BAogw9hapmHuzADNvcRgCvSDzMTqMfJRTZTHfbKhOqrrUsL525RQR90rLCg1b3txOWAkVnWSxYsv2Weq9UDWkqGnr5Yj1OXa7Lru1LESTo7GJGoNnrnLlMgenK8pQUQfH5xOGTxaNRAKSga5xwnIwEmxRrdnSVg0FKgR5YfR6u+NeGTsQzeGpVr/o5Bnv9mVIzIQTYbtMnEBDOFuBhSvqLGxTbfUqlMB60ERiBo22x/uxYcNFaVVhhhILqR6rC93k5nxQhG0b7H2PpiYQWHY8O+QDrezqvni8HEGeKNNL4ijqQoDersDaSqWN7eC0DDX2GudQlsrcJWVVPKi+mKDk0ztNi2mmi0c6s1Z3Zgqiwz0lVWF6QvFVH76GSnUkvlEbKt5MWL2ujzXU9Y4KaZj8bDokAzFHIelV6CVIeid0xaJSpT2iox7QAd9M3DCk0VsOE4udofZ67gZCGaF65V54/XSX+Zjn34Fo9Pz3/ku/jtDZ/kXsbL/24HxIONNHn2b6+CuZ3tH48q7/m9d58ObfdM9Jvb3rPZ+TaemYHw3noWzbgEPEs3nmxXzBvVkUc28h49SD2WEcphwjjMQfL4F/afWxSXoH33GSThRqWb8iwDhGmBMHi8kgyLNRcsmDa5fc3iGfNk/+nPfPF5qq/+Yquf0NkJkjzVkJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=59ce46b493d813101293fd18dd03d61d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>9</order>
+        <parent_ui_id>53b60144-84e2-4652-900f-a79403831325</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>5dce46b493d813101293fd18dd03d617</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>2e3513d9-7997-4263-aefb-a45065bf177f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VXXW/aMBT9K8jPEUoKpV3fJlClSf2Y2qovXWc5tgPWTJLZDpQi/vuuYydEEDrQqNRqj74f9rn3nuM4T0skGLpA50k/DEl0en4Whr1eGA4GPUqiOO4NaBzG/RgFKCVTDpGGxJLDckZkYde5ysAwBQsTOpdk8egd32sHnQjJFE/RxdNzgHKiYCfDFbpYbrj2hSJJzCWEPngsG9DMIq+XuPQ521UzrXPjHJliFkoYIP5ieMo4YEiI1DxAU5IyYjK1qC2KE3abyrVhIlIDOyIb/KLFK5x7Htq4hENVlDtfvcS+R86cjIgh90YV1BTKh9JJJijXrh+MJ6SQZti0uYDb3IgsdSmubJedyWKa3rh2oHqDaiRgKTSA4Lkt1CL3ZST3k2x+V6G8FGnZE++UGSWyXhFjlIgLY/EsEYcJw0Z4SvJcpGMMbJiJMhmwTLtjCYtuIrM5HKrFOO0SaoF3oa+kewn2UWl+JErYKq5hG0gGQEICQ7Aboc4KVbZyhqksdOlQJNVuL7QKkF7ooSRaryuHluPfhcXt+uArxq5pNoUqkZuvsMWM++JWwV5qOA3XlKNZyoRFoRuSoFMWYyp+FJDNlsshsMZwhqMuLRQ02HR9wGr1k5Tnu0ggAt+W0b9tdkzplXVX0hs2C29rhhfhlu2qbQMvwuhoIoQ6PpMM7bQ+nAoP15VrwV/ERc/eJNnpmk86Uwa7XjbUtS2Rg3m+B4SK57eWmZ14sQuVp3kiuGRt35pL69j41pz8n9+aD0lyAMSwm55IpUjLh4O9O9+J/eHbV+yXDZ6V9Fpzv7QRTbc1QDom67werIQ94FRKuIezOw8OTwvE6r4vKbN511dGL4De0QTQOzmOAJZ1mXUjW3pevRXtNKv4VxtPNuOBgo2EaNUmsIPOjA4982S1LeDeQQpuks15Rjs4d+RH5Q5FBu95BUwg1Z+HnX7xXLAxN+vTqyiWmTmRv9r8nnG4GlRZ3js8UPtvynYQrSUKSsGKaxhe84UabV8g0cF3xx4gqj5ck5fOXY2iFZq/P0DifFwOpXmBfKutnt39I74UP+wnNIJH7E7xRYHzfoofuuMp4PkPW5/w7bIQAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=5dce46b493d813101293fd18dd03d617"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent display_value="Create Record">02f0b88cc3c632002841b63b12d3aeff</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>2de05916c31332002841b63b12d3aee1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>24</order>
+        <parent_ui_id>b4c87f51-cd95-4e36-bcbc-73c8251b18e5</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>5dce46b493d813101293fd18dd03d61e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>b78bc0ec-bfb9-40a4-a776-6a28d541c5ed</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/9VU32/aMBD+V5CfATkEGPDWtao0qWultepLV6xLfAFLjpPZDi1D/O87x4GirtU2aS/NU+7uu8v33Y887JiSbMGmEvl8nkzzNEnTEeej2TjJpmmWjGQKmGSszwyUSMgN6AYd2e0LOWpbZRrL7w3nqdztRhwmvJgWgxmf88F4MuODuZxlAxh/mqUZxwlO8qHyWO73S4d2o3IUuVVe5aCV38YyybKhmBNQFJh7lNE74XwpqyfjVUk5lfOiRivWVWO7LE7PEh3FgZLEERsgLmJGxFwqV2vY3n9YAflaaWnRsMXDY5/VYGk0Hi1b7F6F/na2GjLUBL1UqKV7Y9h+WwebVFPnPIo4/Oi/6pLvumDvvgtWVgZSSZ/hs0cjkdgUoB32WQlGgq/sli28bchhEeSN0dsjYq2Mp6IsYJ+d+kmfT6a8fQK6QBKZY0QcTdGNNrqLC/BwS/Vz39gOmq8rGpiL7ZFYQKP9+akvAm5qryoTUzzQenTZlW5Kcx2bw44FDptEHhq7kFgHtYF/FFfcrqunbweSl8q0femE6ooW52iB91ZljQ90dgxpL6mOKKGulVkJWtWNapOJSjlcaTKGha6e6JtOrcwQ8sB7SL2F4SX5L1r3PVgVRHylMpS87zO3decanHuRQj0UP5rAJArrJIi2C20LRLsUIZnWvfZn9KkNdsT3/cOPJEE+eXfZcPyyWyc1X34mz2KUjJP5dC4AV8ppwUXWOGXQOaHKmuQJYk1WaMvvp/y5w/a+tNje2Sn2H6/mz0IOV3PXLsjbwg6H89p3dZrbu46B7mD4/zqY2Uc6lU7Gh7+V9y7k8Rc3Ks6CbAcAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=5dce46b493d813101293fd18dd03d61e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="Log">0e0ae8c2531003003bf1d9109ec587c8</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>5bc1bcc6531003003bf1d9109ec587d4</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>8</order>
+        <parent_ui_id>53b60144-84e2-4652-900f-a79403831325</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d1ce46b493d813101293fd18dd03d617</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>6519dad6-613e-4807-b94c-d0638ec8f75e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VUUW/aMBD+K5afISJQ1pW3KqUTEi0VbN1DVSEnuYAlx85sB0pZ/3vPiYGsRVOR+jBpUl78+Zz7vrvv7mFLeUoHtB8nYZwkX/q9sNPp4RdnYXoRdi4g6X89T89pi0qWA0YKtZgLWIFAaMVE6TAuM4XHlJtCsM29R0c1miy5SDVIOnh4bNGCafyPBU0H2zdXHyUiWIzZB3TsWRwhZjeFg5Kl4gn489g/i3ag0qmj0WlReLIgU8D8GRMGWjRnMmVW6c0e0cDSiRQHYMmlxb9RF/xk+DPmO+u4uAxQUQL13f4498Wp4eyKWTazukxsqX1oTdZgLbZ7ie02uVUSSLvdqHaD+kvrEOvL/aYnPjJsRv5kWnK5aASvETkEd5vBQ62VboSCP/vY3gt2LoWMlcJGpysIP6yge4qC3gkKzpyCuviTwnKFbqSh8wyLxa41SpS5vK19Rvd679/Yv0avjk5BadACUDibOd94E2WzpVpPdx655rJi5C+FSpjYn5i1mseldfXdUhCQ44/mOSsKLMS80GrFq8dINg8WAg9BJtQakxq+kAFLnLQAXc2Ca8SvKvieae5k3uBv8PFLi5qNiQQz5iAWLTz/VTomtXSvYV4VqnqSaF7YS0ywAk/Xlb8a527vb+MM/T/HNwdj2AIavbocfhvNxpPJHflNouno+yi6HJPpMPoxnQ5vo+GATJEPs5ASLhPueBmS4npJHJQpTRjJlbFtpGg5lpPEpeES0xADeoUtD8id5srdPkP14E4rLEhObphEKq7IRMOKwzp4v+H+MXanbdoPtGY3QTf7vhxtlt+2Bg1azWRz28524G7gP23bdvv9z1m3xxbY+5Vw0kb4/wb+8RWZ9tK5SggAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d1ce46b493d813101293fd18dd03d617"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>22</order>
+        <parent_ui_id>20a50f6f-8090-4580-9d8b-a4783b0e5e5c</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d1ce46b493d813101293fd18dd03d61e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>0fe45fe3-4783-4de4-9daf-e8beb570a4e7</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VW227iMBD9lSjPATkQKPDWpapUqReprfrSrSwnccBa57KxA6WIf9+x4wQWUha2VOpqn6LMjD0zZ86x/by0WWiPbBR5CBG3NzhDqNtFqN/vBsT1/W4/8JHfG9qOnZCYQqRIc4nlIqNgmhFe1DYiAjCFTGScLJ6Mh1gytd7AHkwZD3Oa2KPnF8fOSA67SZrbo+WW69ByOPEph9AHyG09lvU0lKg/I8iRsqD6vzZLx5UxzUNVStex6aukSUihhohwQR07JklIZJovaktOSXiX8LVhyhIJu9kq+FWwN8jX7ai4iEJXAS199S82EJXm6IJI8iDzIpBFbkLLYgXgsazbrIFswNyUj1bOOv5NxZPt+JBuLnBXgHdII1JwOf67nO6xOTsqZ9ngXSZZClO3u2ouxOdV+ykv4uS2nKVdV/jUQLbSc/EO5woBYNNMDVRNyIwrepim8/tqGpcs0XUZJ08Dwus/ImXO/EIqXJZ2FOKIUR5ilnCWqEwwNkUfymkMGXBMsowlE5zl6YzpXaGXuD3h8NOOeDpXWLBJ0iaB6rwNxCLtS7BfaPMTyZlC4Qa2gcWOSjiFpSYfFkHOMonnLJxQuc5eRYWpnBP+o8lvGIerQen27JVji4UYcyLEGmygKf5ZKAxK6A16WA9KL9FVnEMHM2qAUhzQsg3O9sq2tyXRctAbfNk9P44+OQ4ooULhTjHS8hfvVWWOjnLmOuL34+NSOazb0lHR+2RHyACd5ghpkviuBI9S4K60FNU+oKxPFFCTYo8nfonNH9jv7b20+u6aZzBknFMBkIoN9ru79HeP5v8BRVT8vyGv1n1dRWNpRgLATjrRiG7y/6q2GvJ7JyO/93XJ7yKE3r16XKf0nvjm+Rx9nP78H+x/tqE1zYI0CZmqcVMA0BZUF38vYHW4XHYQ6aGoH7UGaIhaXm+AWsNw4LeIdzbo+oj2aC9oM0nj1WpXOR/a6zjJHdB1JbnxZttNUFTP1W3bddMG1RvshLJDX1d4/8it80mXy36Sef6aT+V2a1W94o7rucP+EBM6YYJjhP1CwHUoBGZxBk3Ba1rAnwJjV0jfTKx1pWOt883YUwpF91AJ5dE0sdWTkYf+bXqS6WVbTzL0fz7JvuadAwUxDgzB5QhFWuQayhkOeCG0IyeJKPc64Q318gt+pDrI6RAAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d1ce46b493d813101293fd18dd03d61e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="Log">0e0ae8c2531003003bf1d9109ec587c8</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>5bc1bcc6531003003bf1d9109ec587d4</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>11</order>
+        <parent_ui_id>f239caf6-3629-411d-a973-d4824ae55110</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d5ce46b493d813101293fd18dd03d618</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>5b4065c6-6d62-4141-9643-bd42f59b5b28</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VU0W7aMBT9FcvPgAiUdeUNBbqh0YLG1j1UFTLJTbDk2Jnt0DLWf9914kDWoqlIk/YwKS8+ObbvOT733u8pj+mQDtZRsI6id4N+0O328VsnQXwVdK8gGry/jC9pi0qWATKFSlcCtiAQ2jJROIzLROEy5iYXbHfn0WmFRhsuYg2SDu8fWjRnGs+xoOlw/+LXWwsRbI23D+nMV3GiMLvLHRRtFI/Ar2d+W1iDSseujG6LwpMFGQPenzBhoEUzJmNmld4dEA0snktxBDZcWjyNOvKT4T/wvouu4yWAiiKo/h2WK29OBSdjZtnS6iKyhfbUqliDXuwPEtttcqskkHa74Xaj9OfWkevtfvEmnhk0md+YllymDfIjIkdyr0meaK10gwp+7bn9Z3y5GBJWCBueryB4s4LeOQr6Zyi4cAoq8+e55QrTSAOXGbYW9dMoUWTytsoZPei9exH/Ch2f7ILCYAQgdzFzufEhSpYb9fi5zsg1l2VF/qdQEROHFbNW83Vhnb97CgIyPGiVsTxHI1a5VltebsZis04qcNFJhHrESw1PZYdFTloHU80614iPS/iOae5k3uAxuPm5Rc3OhIIZcxSLEV59L1wllXSvYVUaVW6JNM/tCC/Ygi/X2V+2c6//p3aGwe/tm4ExLIXGW40mH6bL2Xy+ID/J+OtiNg1HXyYk/DgJP5HFaLmcjIeYL8LKy8lCKxSTEXjixhqSKE3shhsSKpnwtNDMeUCmFrIOmQiecmSXrHpjhG1e+vR6mv3DSs6boG+wvO6Mm4PfJx/BT1GDwSt7rTlFlzVYN/Jfm6K9weDvjNFTg+l1q5/V6f9fIz/8AgSs6uYiCAAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d5ce46b493d813101293fd18dd03d618"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d9ce46b493d813101293fd18dd03d614</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>5223cbaf-6601-47c6-adf0-b58bbd116393</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VWbW/aMBD+KyyfGQqFvoxvFaxapb5IBXUfus5ybAesmSSznbYU8d93fknCILCyUanVPkW5O/se3z3P2XfzgNOgF4RxNwxx+/DkOAw7nTA8OuoQ3I6izhGJwujwU9AMEjxlEKlSqZGeZQxMD1jkpQ0rAibKVSbw7NZ7cEOnjWewkwkXVLIk6N3dN4MMS9hNMxn05iuul8IROGICQoeQuzFyeGog2k8PcqScFP8Xfmm/MKaSGiidZsCeNEsoAwwxFoo1gylOKNapnJUWyTC9TkRlmPBEw26BCX5S/BnydQ5MXMzgVIQ5X/mLfImcOR5gjYda5kTn0oc6sArqMS+PWRaypuYefrhoVvHPJh6vxlO2vKC9gHpTFuNc6P7f5WzvmvPA5HQHvM40T6HrQcf0BUeiOH4q8mly5XoZlAhva8jmPIMNnMsVFJtlpqGmQ75d8XCSPt4U3TjjicXlnSIlWJR/WGvJo1ybusyDmKKYM0ERTwRPTCZom6EPE2wKGdAUZxlPxiiT6QO3u8JZpq2xgJ9WLNJHUws+TlqYmJO3gFi4dQb2gTXfYslNFS5hG1jcNAknsNTnQ4pInmn0yOmY6Sp7EUVT/YjFjzq/ZxwqGmWPFyyagZqpvsBKVcUGmqKfuamBK72vHrKNskssilM4wQPzhTIcsLIlx1tle7giUdfoJb6sz4+dJ8cLIBRVuDaMbESzTaj86HA9txG/j48z42hcOUdB772NkJNwPyOkTuLrEtxJgevSMlT7B2W9ooDqFLs78V1t/sD+7tZL66hd8QyajCRTUFK1xP52GK4LwBl308ALgBQauMRPjZsSSS08LwNgKBvbqi5r4Ly0egF09yaA7tsVADQl3Hj9tJvOu+fb53U0sv874GT70y2saEbShHKDcVkEZEojRPi3HFbT+bwPTNGMonaL5BJKpls+YLH4DsARpx82h7oAEzkpHiIGN2Qcjk5vRsOv56MvpxcfB58vr+1mxO+QJnZPsmnPKm6xWFfsOzzBbuPlBR0uxkt/ucV1bS+e56u2i7oNijfnHkdM+HaHzDu5ZV/pMt1Osm5U8cltV00QnhBu67WmzPPKs0/GWzAF40cezQo4z3P7W/eWtMtW3pLh//mWfJsXJQDiAhiCXAtVmktbygdERK6sQ+JEub32eK3e/wIPyLpMohEAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d9ce46b493d813101293fd18dd03d614"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent display_value="Create Record">02f0b88cc3c632002841b63b12d3aeff</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>2de05916c31332002841b63b12d3aee1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>12</order>
+        <parent_ui_id>f239caf6-3629-411d-a973-d4824ae55110</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d9ce46b493d813101293fd18dd03d619</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>06a75eb0-4dc6-48fe-968f-c5d964b50d79</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1WW0/bMBT+K5afQ5RQVkHfUBlPXCZAvDCIHPuktebEmS+FrOt/33EupaKtxqS9oK1vPrd85/Pnc/qwpFLQCR2nkHw6Scd8lI5Gh0lyeHyU5uNRnh6KEQM4ohGtWAkY6ViuIGsPEV0w5YOxNhqtJVqEtLVizX3v+LJ28LlUwkBFJw+PEa2ZwQoODJ0s37jei0exHBSG3gVAe/C5pt5pu9jMJVedQxsR8CQRhRcHlQAEUjBlIaIlqwRz2jR04oxHgwEmrivVrCPmsnJYkIbYFyt/4GePkxBXAHbGofOtj1nPU2cuzphjt1iZO2/6UD7XkoPtOBFQMK/cdNPWBVzXTuqqS2nb7LO18mV11VFC1wWGa0GLtwgC6tBnQN63UdzO9fPNgPJcVi0lvVNpztT6xJwzMvcu4FlSwFvGQlnJ6lpWswwVsZBtMmIp45nCQ1wo/YwftXJWxYwH4DHSyuJztJ+15ntmZOjiEstg8iqitrFTxax97QVJzL77gKTrrO8h62gIKdzI2p3iBxbQw11Fg9AFJCd7hZXmr0JqtW03RG7n2rgAvy2P4L/6JBmJ04uDs8+X1+QnuQHujcHuiay4DJiIQI1zB4IckKmRTiKBJPdWVmAtsWAWeIVPvBR5xmVXbrmcorgwJUvjUA6rxH3AavVUSGNdZqBGKBiSN5lj9tveTMyQZY1UdxHpkzczvNhmOA5Qsh7KfghvI7HyNhMwk/ZC65ow73TJ2nZVQ1oqZCGRBrNFkSWsKJCjYGOE7yMpJndzaUk/T8gzsxjbgiROY7EFWCdneCZuDsQH3aom1DRaO8IZyj0itYFFuBXkr0tdg4gIvnBifR2IJSg9fPFdpMWX1Cp1e7j9F8S/Log/XGq/nz3DUjuXoITdMYyGjQYlKtFB1g2nN1utd5L73tlvtvRvbbZ0nLS/D7TfuuY+/Hrb+Ceze9ENxgB6az61xp05bAFiIG/X/Nr7DEnBpMJLfR1seUPW7/5rRaa6bgLWfmS9DwJdrVaPvwC3URBenAoAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d9ce46b493d813101293fd18dd03d619"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>14</order>
+        <parent_ui_id>f239caf6-3629-411d-a973-d4824ae55110</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d9ce46b493d813101293fd18dd03d61b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>bf64d01b-4b19-4cee-9a27-93ae606e62cd</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXW+iQBT9K2aelYAgVd82GpMm3TZpN750GzLMXHSS4WOHwdYl/ve9wIDEmq7N9sUsb3O/5pzDufBcEsHJnHjAbWfm+Mx1XHds2+Op54S+Gzpj7lIAhwxJQmPASgUsVRzPOyqLKlCWCwVUAw8cixVKQaIPB8xzkWeS7temDCNsKyTHPJk/vwxJRhVO1KDIvDxJXQpJ0hAklj62mE4x6n1WnXnKihhxBaIN3pnOpckMbpeYwaYKjmMPCbxpSDggkIjKHIYkpgmnOlV7MteqwACS5g+J3HcVW5HohmhM33LxG2/27KouAmTGjAjdMTACNeFoSTV9wslMF6rTKxUM8kYTDhEtpF70Y03BQ6ZFmjQtmoay7U5lESf3jSKkG9B7H0WOICCreFbIG1rR0zZ9fWxBrkRSS2IoypRR2Z2o1kqEha7glAQk1BrHNMtEsgkyle5E3YxQYmsj8WBFMn3FO3OxSSzKKtwWqkqtFcaXdXhNlahIfMcx2HwYknyfLyTN8yMV1DD4VVRIGmKGQlCrUEsQ1E6ompkSmf6GV+3AAD8MjenDyUcOY7OjoXozj8YXCRO1cu+8fnvMfM7zFyBqPf+jftPnERrbv4vd9XsH903CmH7yZaafXpPpDY2rd/3fvG6PP/ya9pxU2zvv+RxNi9f8LGzb5WVp+/RmAqE98jjzR940gtHMn0YjNuEz3wsnNr+ZWc0H+Nxv4N+GfW6bLuDcbtNKgOT5GRHaVYIYWWgIGlFO1skkB2uT7P4jX7ZTjm/XzxVt1n/zO3n5A9cSOMVFCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d9ce46b493d813101293fd18dd03d61b"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="Log">0e0ae8c2531003003bf1d9109ec587c8</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>5bc1bcc6531003003bf1d9109ec587d4</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>8f62dd4d-092a-45c6-8677-f294b0280f66</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>ddce46b493d813101293fd18dd03d615</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>b4270ac1-c038-4d70-8c80-17becb9a0243</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VU0W7aMBT9FcvPEBEo68obAzoh0TIViT1UFTLODVhy7Mx2oIz133edGMhaNBWpD5MmISSfHNvnnHt9H/dUJLRHu0seLzn/1O3ErVYHf8s0Tm7i1g3w7ufr5Jo2qGIZIFPq1ULCBiRCGyYLjwmValwmwuaS7eYBHVcoXwuZGFC09/jUoDkzeI4DQ3v7V5/eK0SyJd7eo5Og4owwt8s9xNdacAjrSdg2OIDaJF5Gq0Hh2YFKAO9PmbTQoBlTCXPa7I6IAZZMlTwBa6EcnkY9+dmKn3jfVcvzUkBHHKpvx+UihFPB6ZA5NnOm4K4wgVqJtZjF/mix2ST3WgFpNmtp16S/NE7cEPermgRmXGd+Z0YJtaqRt4icyO06eWSMNjUqhHXgdl6wcgmkrJBucLmD+N0O2pc46Fzg4Mo7qMKf5k5o7EYa+55hS3kojZZFpu6rPqNHv/NX7V+hw7OvoLDYApD7NvN9E5oona319uHQI7dClYrCR6k5k8cVc86IZeF8vnsKEjI8aJGxPMcgFrnRG1FuRrFZtJK4iFKpt3ipFSsVMe6tRdjVLLpFfFjCc2aEt3mHx+Dmlwa1OzuQzNqTWWzhxY/CK6msBw+LMqhyCzcid328YANBro+/fM7tzt+eM3T/fL4ZWMtWUKtVf/R1PJtMp9/IL/IAvDBlUCTBCcIdJD3Sd0QCs460CTAjBRjSnzSHo7spEYoLr9SSLeZLUl2oBP8NcWsgFm8lA61SsSoM89mQsYMsIl8KKxTqICLLMTQCXkpF8M4x7OjtqPtXZV42e99RrMObujtW6mz5wvy12LLlK63P39kBPIyAD5u/7W73YwbwuZH2dkhcNCP+vxHw9BueKZUMXAgAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ddce46b493d813101293fd18dd03d615"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <generation_source/>
+        <order>19</order>
+        <parent_ui_id>20a50f6f-8090-4580-9d8b-a4783b0e5e5c</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>ddce46b493d813101293fd18dd03d61c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>41010a1d-f887-4433-83d5-affa7027daaa</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXW/aMBT9K8jPEDmEsMBbBUKq1LVSO/HSVZFj34Al52OOQ8si/vtuEgcQRR3V+oLGm++Xzzk5Fz9XRAoyJSMQ1J24Y+65njekdBiM3GjsRe5QeAzAJX2SsgSwUgPPtMDzhqmyDlTVTAMzIELX4aXWkJrdDvNCFrli26UtwwhfSyUwT6bPL32SM40TDWgyrU5Sl0JSLAKFpY8dplOMZpvXZ5HxMkFcoeyCd7ZzbjO92zlmsKmG49I+gTcDqQAEEjNVQJ8kLBXMZHpLpkaXGEDS4iFV233FWqamJZqwt0L+xptHtK6LAZlxK8L+GFqB2nA8Z4Y94WRuSr3XK5McilYTATErlZkdx9qCh9zILG1bDItU152pMknvW0XIfsDR9ygLBAF5zbNG3tKKn9bZ62MHciHTRhJLUWWcqf2JGaNlVJoaTkVAQaNxwvJcpqsw19lGNs0IJXFWCg9OrLJXvLOQq9RhvMbtoKrMWWB83oSXTMuaxHccg827Pim2xUyxojhQQQ3DX2WNpCVmKYSNCo0EYeOEuplrmZsbvGoDFviub00f+R85jE8OhjqaeTC+TLlslHvn9dtD5nOevwBR5/kfzZc+j9Da/l3s7ri3d98mrOn9LzN9cE2mtzSu3vV/8zodfvhveuSkxt7Fkc/RtHjNz5JST1TVkDKfxuN4ENAJHYz8gA4mIogGbPQt8CIKPvjckQaSc4/Av4z63CZdwLfbpIUEJYozAnRrBAlyMBC2gpyskk32lja5f0O+bJ/cMW1+V7RV/81T8vIHGUXsZkEJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ddce46b493d813101293fd18dd03d61c"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=1dce06b493d813101293fd18dd03d6d8^sys_idNOT IN51ce46b493d813101293fd18dd03d613,55ce46b493d813101293fd18dd03d610,59ce46b493d813101293fd18dd03d60d,5dce46b493d813101293fd18dd03d608,5dce46b493d813101293fd18dd03d60a,d1ce46b493d813101293fd18dd03d605,d1ce46b493d813101293fd18dd03d60c,d5ce46b493d813101293fd18dd03d607,d9ce46b493d813101293fd18dd03d611,ddce46b493d813101293fd18dd03d60e"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">294cbd38939013101293fd18dd03d672</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>23</order>
+        <outputs_assigned/>
+        <parent_ui_id>20a50f6f-8090-4580-9d8b-a4783b0e5e5c</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>51ce46b493d813101293fd18dd03d613</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>b4c87f51-cd95-4e36-bcbc-73c8251b18e5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYJnR5AtKQ/fAgcBCrQN0AS5tIGwIlc2UYpU+UjiGv73LvWwjThAG6THXgRzuLucGQ3lDTPBt8G7O3PpnFxqNv/2MGFSR4x+b5iGBtmccaOF9NJoNmGPoELENpu0xryoMTvJz87pITA/uRBQn+B5hVVxlkKOZ8nCBO232+8hTTORUr+QrlWwvn/nGL6SSlgcKLdgialHy+abF1tS0CkXUNTFNC14NjvNZmk6O8+n1WlWTWciA8xPaaCCChWVLg60viLfr9sIOW+lXg7rT0Pr7QgaKyKVWTph+OxRCyQSNSiHE9aAFuCNXbO5t4EAiyButFrvKlZSe5rGYu2zk78wTkrTWFkj6eLY7+6W5eBpD9dX4IGoBO6DHUr5ykiOrndEYA1B+cUh1hfctJ3KrsVDpcZuo0Kjv/RmsN2A8RUSEhyRwDYqjdwHIfXtyjx9HVleS925Mmwqw0HtVuDJuyr4yGfDUGFDg8oG2pYcLVtrHmXXTFyaZKlokdTKPNGhMbcJ8Eg8IWMhuSb8qoPvwcqo4jONoWbKgisdt7IdtXWHs+2EubVbKHBur5HMLX+GyLBXPGgre3tiSzfokg5+xEHGdnJ8Y8oO2F+b4xvw5jDXKdTTCz59PcyQvRbmD31GjyM98ntLrqd/yPWA/FWwi+J/rt+d60izAid52X27aVz8tPzDYD/EAPeH7szm0hG3u4h9HP8x4saaEiX5IfRk7I+oao9tfwNXkYOdewYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">7dd21c2493945b101293fd18dd03d6b5</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>18</order>
+        <outputs_assigned/>
+        <parent_ui_id>24fc908b-7240-49e7-93ff-8d6650d1dca0</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>55ce46b493d813101293fd18dd03d610</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>20a50f6f-8090-4580-9d8b-a4783b0e5e5c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51TTW+jMBD9Lz4TxEc+ltyqVpUqtVsprXpZVdFgD4m1xmZtk5RF/PcdB0KrHvcE8zzz5r2H6ZlpfdN692punJMHzba/3iMmdcDovWcaamRbJj3WjkXsBKoNdd9nmK/SXBSLTVFsFstsnS8Aq3IBy1WyXpVVutlU8Q65scINA40K6RoF3dv/M/CjVMLiJLIBS9o8Wrbtvx1JQQvSQlRFmhQ8J+YsSbIfy7Rc52WaiRxQrIlQQYmKWh8md9/M+q4JpR0lTMDjNLObUXoEEVkSMfzwqAXS+gqUw4jVoAV4Yzu29bYlwCKIZ626ueMotSc6Fno/nPxLG9MkCY0VkiGO4+Fc7qccR7i6Aw8vRM19a6dWfjSSoxujEFhBq/ztV2xseG68NHoc8VCq67RRba1/jkmwmeD62QhpHYnAJhgN0icf1cvRnHdXlfdSX0KZDpXhoOYKvLeybH3Q0zNUWBPRvoamkfqwb6w5ycswaanjg6IirpQ509JwRWPgQXhMuUJ8T/jdBX4DK4OLJ6Kh4SFirnO3Cpz79EIh7v+0QcnobPKwH2MII9zKxt/QghNOcof3cOtH7jlTLh1JeA3Yw/VfCQcd3SDJv0JnY38H8Z/Y8A+4SbRYdQMAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">28e2f24c93dc97101293fd18dd03d696</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>15</order>
+        <outputs_assigned/>
+        <parent_ui_id>f239caf6-3629-411d-a973-d4824ae55110</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>59ce46b493d813101293fd18dd03d60d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>6fdfe35f-4102-4ef2-a756-aec5d1810d74</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51Ty27bMBD8F55lQY9EjX0LEgQI0DaAE+RSBMaKpGyiFMnyYUcV9O9dWrQS5NiTtMPd2ZkRNRIdvAnevehb58Rekc2vt4wIFTF8H4mCnpMNEZ73jmTkCDLEehyvq6qmLXSrpinK1dU32qyAdcWqvb5pW1aWTb2u8y2n2jI3TTjKhDMShtf/Z6AHIZnlSaQBi9o8t2QzfjkSDBeUa9aty2JN66qpq6Kobq7KtqnbsmI1cNYgoYSWS2x9TO6+mPWDiaWdJSTge5rZLig+ooiqyAh/91wxjus7kI5npAfFwGs7kI23AQHLgT0pOSwdB6E80pHY++7EX9xYFkVs7Dgaonw+XMpdynGGu3vw8IzU1AebWulBC8rdHAXjHQTp7z5jc8OT8UKrecRDKy/TWoZe/ZyTIAvB5bMhEhyK4CYajdKTj+75oE/bi8oHoc6hpEOpKcilAu+taIOPekbCJe+RaNeDMULtd8bqozgPo5Y+30ss8k7qEy6NVzQHGoXnmCvkD4jfn+FXsCK6+IE0ODxlxA3uToJzH14wxN2fEJXMzpKH3RxDHKFWGH+LC448yZ3e4q2fuZdMqXAo4SVij5d/JR4MeIME/QydtP0dxX9g0z+bDnXcdQMAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">20dc4de7930c93101293fd18dd03d64a</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id>4b4c197f-5b6a-4c8c-95e5-9062624c561f</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>5dce46b493d813101293fd18dd03d608</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>5922fb9d-6889-4c41-b265-a1617fc02fa9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51TXU/jMBD8L35Oo3yUQvqGQEhId4dUEC8nVG3sdWudY+dspyUX9b/fukkD4pGnZMe7szMTZ2C2C20X/Iu99V7tDFv/fkuYMhGj94EZaJCtmQrYeJawA+gu1sMAkt9c5TkuSlHBYlkurxdVUdaLvIIcr6XElbxKN8itE/50olGhfKuhf/0+A98rLRxOIltwpC2gY+vhy5EStCCvhKzyrOJlsSqLLCtulnm9Kuu8ECWgWBGhhho1tT5O7r6YDX0bSzdKmIAf08xmRukRRRRZwvA9oBFI6yVojwlrwAgI1vVsHVxHgEMQT0b3c8demUB0LPa+e/WPNuZZFhslkiGO4+FcbqccR1jeQ4Bnouahc1Mr31vF0Y9RCJTQ6XD3GRsbntqgrBlHAtT6Mm1115hfYxJsJrh8NkI6TyKwjUaj9MmHfN7b4+ai8kGZcyjTobYc9FxBCE7VXYh6BoYaGyLaNtC2yuy2rbMHdR4mLU2601SkUtsjLY1XNAUehaeUK6QPhN+f4VdwKrr4STQ0fEqY7/2dBu8/vFCI279dVDI6mzxsxxjiCHeqDbe04ICT3NNbvPUj95wpV54kvETs8fKvxIOebpDin6GjdX+i+A/s9B/RO1rGdQMAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">64dc4de7930c93101293fd18dd03d64c</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>7</order>
+        <outputs_assigned/>
+        <parent_ui_id>5922fb9d-6889-4c41-b265-a1617fc02fa9</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>5dce46b493d813101293fd18dd03d60a</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>53b60144-84e2-4652-900f-a79403831325</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8FYNnW9DDcmPfUgcBCrQJ2gS5tKmwoqiYKEWqfNhRDf97lnrYRh20DZpLgd7E4e5wZzlLbYlytnbW3KpzY/iDJIvP92PCpcfwe0skVIwsCFWy4JYrScZkDcJ5bLtN53Fc5vNiMjs7m0+mdBpN8niWTiCaRW9KGsYlzANuWRXkznDJTEY1slAQ3Da73RcXhkkRjSajShk7Gva+Xn18JeoYqY2q2GYFB3pUUHBTC2ju/nkhdMVFoVl/bTVovC3LNFlsf9riBeqcQ1qmUZjSJJ4lcRjGZ9MonyV5FBcJsOkMCQXkTGDo8ui+n7GAbWoPGau5fOjX7/vUmwFUuvClxOGYsEfLZMGwiBKEYWNSgSzAKt2QhdUOAc2guJai2UesuLTIRnzso+E/mGcKQx9ZMtRFWbe7X2b9rXZweQEWsBRHrdN9KF0pTpnpOlKwEpywy2OsC7iuW5VtioVcDNlKuEpedc0ge4LBRIg4g0Ww2iv1tfdCypuV2nwaqrzksu1KvymUv8hhBRZ7lzvr69kSJliFRFkFdY0dzWqt1rxNxlqq4EHgIiiF2uChfnYDoL7wABsLwSXiFy18B5p7FR+QBpPRCyYz6KF60NYeTnZjYhqzFGDMQSM2N/vufIWd4l5b1rXHp7RE53jwmvUyduPTVyNrgcPTsewtPHrbed6MbpheY+9Ph/NXoS+zfxlCGc1p9Lz9IXnO/qPO1adDMCh6ySREv5mEHvmjUUjT/5Pw15Pgy8zBcJq1fzyk84/RK47Cvbd8d+i+2ZQbrO3WY++G/6zfaNBRnB5DG6W/eVUHbPcEFA4GIbEHAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">28dc4de7930c93101293fd18dd03d642</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d1ce46b493d813101293fd18dd03d605</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>8f62dd4d-092a-45c6-8677-f294b0280f66</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1V0W6bMBT9lcnPBBkIrMlblarSpG6V1qovW4UutmmsGZthkzRD+fddAyHRmmmruse9IHzse33O4R7REdO6unX23lxaK580WX55DIjUHsP3jmioBFkSZjSXThqd90BANqBav4GvXNpawe7hiLC1VLwRY7caGqxxoiHL7pctybGgpFBGCxaxJM6SmNL4Yh4VWVJEMU9AQIINFRRC4dHVgca7mx4JfsvP7WqPW9dI/TSub8YudwfQNNyzimhAxLMTmgvkU4KyIiAVaA7ONLsJaQTwW62OwFpqNwiu4NnKH3hhnKb+YClQIhvdmJb56NQAl1fgAKm0zLXNZJyRTNjBHC5KaJVbnWLDgdvaSx1KHBTqUG1UW+lPgyNkanDyYVqLJETtlXrqo47ybm22nw8sr6XuXRk3lWGgphU49K5onefTEaFEhY3yCuoaHc3rxmxkX4xcqvBJ4SIsldnipX66QmCeeIjGQniN+FUPP0AjvYqP2AaLB5oFWMnyfhKxHdokyD4gdmdXCqw9ikR38++tpzhIHsXlgz++hDWydpd480aMOvbBy8E+memuS+M4YQWUsyyj0Wz+nmUz4CWdFelFUfAoypJFEq5Mq91+/7WlNBH9k8cv4/C2Zq9L0gLSMo1oej5J8+xcks5k6JXxif8QH//t/jI9lNL/8XlzfKTNh6EftfWX/8P0PPqoDHdOXjNpkdq9xz4c/h5+Y4fDJdkptDXNNy/qiO1/ApAX0IWHBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">e4dc4de7930c93101293fd18dd03d65c</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>10</order>
+        <outputs_assigned/>
+        <parent_ui_id>53b60144-84e2-4652-900f-a79403831325</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d1ce46b493d813101293fd18dd03d60c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>f239caf6-3629-411d-a973-d4824ae55110</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXW/TMBT9K8jPaZSPpqV9mzpNQhpMYtNeYIpubKe1cOwQ2+1K1P/OdZKmFSuCAY+8xce+1+cc36O0RDtbO2se9JUxYq3I8tNTQITyGH63REHFyZJQrZiwQqu8AwKyBen8Bn4yYWoJ+8cTQjdCsoYP3WposMbyhizbH7YEw4IygjJe0JimySxNoih5O42LWVrECUuBQ4oNJRRc4tHVkcab2w4JfsrP7muPG9sItR7Wt0OX+yOoG+ZZxVFA+LPlinHkU4I0PCAVKAZWN/sRaTiwOyVPwEYo2wuu4NmIb3hhkmX+YMlRIh3cGJf54FQPl9dgAak4al0zGqcF5aY3h/ESnLSrc6w/cFd7qX2JhUIeq7V0lfrQO0LGBmcP4wyS4LVX6qkPOsr7jd59PLK8EapzZdiUmoIcV2DRu8JZz6clXPIKG+UV1DU6mteN3oquGLlU4VriIiyl3uGlfrpCoJ54iMZCeIP4dQc/QiO8ivfYBot7mgUYQfNuErEd2sTJISBmb1YSjDmJRHfzr85T7CUP4vLeH19CG1HbK7x5ywcdh+DlYJ/NdNsmPM3ilC0m88ViPpniXE6Al8UEplk0y4oyns/LcKWdsofDZxdFKYteBuFP27wuPQvIyiyOssvpmc4upedCbl4ZmeQXkfHv9ZuJiaLof2T+OjLC5P2gD9q6y/9hYp58PPo7R6+pMEjtwWPvjn8Mv7HH4RL0HNrp5osXdcIO3wGD42mgewYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">60dc4de7930c93101293fd18dd03d647</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>5</order>
+        <outputs_assigned/>
+        <parent_ui_id>8f62dd4d-092a-45c6-8677-f294b0280f66</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d5ce46b493d813101293fd18dd03d607</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>4b4c197f-5b6a-4c8c-95e5-9062624c561f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VTU8bMRD9K8jnTbQf2UByo0FIlWiRCuLSotWsd0ysOvbWH4E0yn/veHcTUKGitD32Fj+PZ957O0/ZMhN8G7y7NqfOyTvN5p9vEyZ1xOj3lmlYIZszbnQjvTS66oCErUGFePEuOKnRuaMrtGvJ8ejcBN1QQSNdq2Bz81odX0rVWBwmt2Cpv0fL5tufrmRDbUQKIpvxjBf5tMjTND+ZZPW0qLO8KQChoIYKalRUuthTPrrokOSXWvymjbjzVuq74XwxdLnag8Y2kVWWJgwfPOoGiY8A5TBhK9ANeGM3B8QiNJdaPQJLqT21Y7H4wcnvNDAvy1gokCRy7C8Px2rwr4fFGXggKoH7YIdSvjTko+vNaVBAUH7xFOsLLtsotX/ioVb710aFlf7YO8IODfafi5DgiAS2UWmkPugQV0tz/2nP8lzqzpXhUhkO6nACT97VwUc+W4YKV9SoWkHbkqNVa81ado+Jy2p8p+gwFsrc09C4iWPgkfiYjIXxOeFnHXwDVkYVH6gNPe5p1uAkr7qtpXZkE7JdwtzGLRQ49yiS3K2+hUixlzyIq3p/4hNuZetPafIaBx275HkInuz/dguCn5RZhqOimcFoUkyOR7O8qEfZDDI8FgKnohwvaNv9bvclpGmB6fN4/Gmbt6VnBqUos7R8OT2T6UvpeSE3b4xM/kpk4vf6zcSkafo/Mn8dGemqftEHbd3wf5iY2xiPfubBay4dUbuO2Pv9v0u82NBySf4Uujf2axT1iO1+AD4wzbqnBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">fdd21c2493945b101293fd18dd03d6b8</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>20</order>
+        <outputs_assigned/>
+        <parent_ui_id>20a50f6f-8090-4580-9d8b-a4783b0e5e5c</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d9ce46b493d813101293fd18dd03d611</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>6aa2a5e8-9bc6-42ef-973a-97af1e5751ed</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51Ty27bMBD8F55lQY9EjX0LEgQI0DaAE+RSBMaKpGyiFMnyYUcV9O9dWrQS5NiTtMPd2ZkRNRIdvAnevehb58Rekc2vt4wIFTF8H4mCnpMNEZ73jmTkCDLEehyvq6qmLXSrpinK1dU32qyAdcWqvb5pW1aWTb2u8y2n2jI3TTjKhDMShtf/Z6AHIZnlSaQBi9o8t2QzfjkSDBeUa9aty2JN66qpq6Kobq7KtqnbsmI1cNYgoYSWS2x9TO6+mPWDiaWdJSTge5rZLig+ooiqyAh/91wxjus7kI5npAfFwGs7kI23AQHLgT0pOSwdB6E80pHY++7EX9xYFkVs7Dgaonw+XMpdynGGu3vw8IzU1AebWulBC8rdHAXjHQTp7z5jc8OT8UKrecRDKy/TWoZe/ZyTIAvB5bMhEhyK4CYajdKTj+75oE/bi8oHoc6hpEOpKcilAu+taIOPekbCJe+RaNeDMULtd8bqozgPo5Y+30ss8k7qEy6NVzQHGoXnmCvkD4jfn+FXsCK6+IE0ODxlxA3uToJzH14wxN2fEJXMzpKH3RxDHKFWGH+LC448yZ3e4q2fuZdMqXAo4SVij5d/JR4MeIME/QydtP0dxX9g0z+bDnXcdQMAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">b1d21c2493945b101293fd18dd03d6b3</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="AegisLoop - Incident Recurrence Detection - Impact Scoring v1.2">1dce06b493d813101293fd18dd03d6d8</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>17</order>
+        <outputs_assigned/>
+        <parent_ui_id>53b60144-84e2-4652-900f-a79403831325</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>ddce46b493d813101293fd18dd03d60e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <ui_id>24fc908b-7240-49e7-93ff-8d6650d1dca0</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXW/TMBT9K8jPaZSPpqV9mzpNQhpMYtNeYIpuHKe1cOzgj3Yl6n/nOknTihXBgEfe4mPf63OO71FaopxtnDUP6soYvpZk+ekpIFx6DL9bIqFmZEmokiW3XMm8AwKyBeH8Bn6W3DQC9o8nhG64KDUbujWgscYyTZbtD1u8xIIqgipe0JimySxNoih5O42LWVrESZkCgxQbCiiYwKOrI403tx0S/JSf3TceN1ZzuR7Wt0OX+yOodOlZxVFA2LNlsmTIpwJhWEBqkCVYpfcjohmUd1KcgA2Xthdcw7Ph3/DCJMv8wYqhRDq4MS7zwakerq7BAlJx1Do9Gqc4ZaY3p2QVOGFX51h/4K7xUvsSC4U4Vivhavmhd4SMDc4exhkkwRqv1FMfdFT3G7X7eGR5w2XnyrApFAUxrsCid4Wznk9LmGA1NspraBp0NG+02vKuGLnU4VrgIqyE2uGlfrpCoJ54iMZCeIP4dQc/guZexXtsg8U9zQIMp3k3idgObWLkEBCzNysBxpxEorv5V+cp9pIHcXnvjy+hmjf2Cm/eskHHIXg52Gcz3bYJS7M4LReT+WIxn0xxLifAqmIC0yyaZUUVz+dVuFJO2sPhs4uilEUvg/CnbV6XngVkVRZH2eX0TGeX0nMhN6+MTPKLyPj3+s3ERFH0PzJ/HRlu8n7QB23d5f8wMU8+Hv2do9eUG6T24LF3xz+G39jjcHF6Du2U/uJFnbDDd7eE5yl7BgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_1dce06b493d813101293fd18dd03d6d8</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>55ce06b493d813101293fd18dd03d6f9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Table Name</sys_name>
+        <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_1dce06b493d813101293fd18dd03d6d8</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:22</sys_created_on>
+        <sys_id>d9ce06b493d813101293fd18dd03d6ed</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Record</sys_name>
+        <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:22</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_1dce06b493d813101293fd18dd03d6d8"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>947ff0b8939013101293fd18dd03d694</sys_id>
+        <latest_snapshot>1dce06b493d813101293fd18dd03d6d8</latest_snapshot>
+        <compiler_build>glide-australia-02-11-2026__patch7-09-17-2026_10-06-2026_0905.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=947ff0b8939013101293fd18dd03d694^sys_idNOT INa5ce46b493d813101293fd18dd03d685"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerRecord</binding_strategy>
+        <plan/>
+        <plan_id>947ff0b8939013101293fd18dd03d694</plan_id>
+        <snapshot>1dce06b493d813101293fd18dd03d6d8</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 13:58:23</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>a5ce46b493d813101293fd18dd03d685</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 13:58:23</sys_updated_on>
+        <trigger display_value="">07d29c2493945b101293fd18dd03d6cc</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=947ff0b8939013101293fd18dd03d694"/>
+</record_update>

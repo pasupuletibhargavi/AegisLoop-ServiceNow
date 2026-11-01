@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2141969_aegisl_0_business_impact_assessment</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>AegisLoop - Calculate Business Impact</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[
+(function executeRule(current, previous /* null when async */) {
+
+    // Recalculate on creation or when scoring inputs change.
+    if (current.operation() === 'update' &&
+        !current.service_criticality.changes() &&
+        !current.users_affected.changes() &&
+        !current.downtime_cost_per_hour.changes() &&
+        !current.estimated_downtime_hours.changes()) {
+        return;
+    }
+
+    var criticality = Number(current.getValue('service_criticality'));
+    var users = Number(current.getValue('users_affected'));
+    var hourlyCost = Number(current.getValue('downtime_cost_per_hour'));
+    var hours = Number(current.getValue('estimated_downtime_hours'));
+
+    // Do not score incomplete or invalid assessments.
+    if (!isFinite(criticality) ||
+        criticality < 1 || criticality > 4 ||
+        Math.floor(criticality) !== criticality ||
+        !isFinite(users) || users < 0 ||
+        !isFinite(hourlyCost) || hourlyCost < 0 ||
+        !isFinite(hours) || hours < 0) {
+        return;
+    }
+
+    var totalCost = hourlyCost * hours;
+
+    var scorer = new BusinessImpactScorer();
+    var result = scorer.calculate(criticality, users, totalCost);
+
+    current.setValue('estimated_downtime_cost', totalCost);
+    current.setValue('impact_score', result.score);
+    current.setValue('impact_level', result.level);
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 07:51:56</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>452a3830939013101293fd18dd03d611</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AegisLoop - Calculate Business Impact</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name>sys_script_452a3830939013101293fd18dd03d611</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 07:51:56</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=452a3830939013101293fd18dd03d611"/>
+</record_update>

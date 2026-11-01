@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="5c6fa03c931013101293fd18dd03d6ea" label="Business Impact Assessment" max_length="40" name="x_2141969_aegisl_0_business_impact_assessment" type="collection">
+        <element attributes="edge_encryption_enabled=true" choice="1" label="Impact Level" max_length="255" name="impact_level" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+                <element inactive_on_update="false" label="Critical" sequence="0" value="critical"/>
+                <element inactive_on_update="false" label="low" sequence="3" value="low"/>
+                <element inactive_on_update="false" label="High" sequence="1" value="high"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Business Service" max_length="32" name="business_service" reference="cmdb_ci_service_business" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Estimated Downtime Hours" max_length="38" name="estimated_downtime_hours" type="decimal"/>
+        <element attributes="edge_encryption_enabled=true" label="Service Criticality" max_length="40" name="service_criticality" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Estimated Downtime Cost" max_length="38" name="estimated_downtime_cost" type="decimal"/>
+        <element attributes="edge_encryption_enabled=true" label="Downtime Cost Per Hour" max_length="38" name="downtime_cost_per_hour" type="decimal"/>
+        <element attributes="edge_encryption_enabled=true" label="Users Affected" max_length="40" name="users_affected" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Impact Score" max_length="40" name="impact_score" type="integer"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Problem" max_length="32" name="problem" reference="problem" type="reference"/>
+        <index name="index">
+            <element name="business_service"/>
+        </index>
+        <index name="index2">
+            <element name="problem"/>
+        </index>
+    </element>
+</database>

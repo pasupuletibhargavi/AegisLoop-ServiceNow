@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2141969_aegisl_0.BusinessImpactScorer</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Calculates business impact using service criticality, affected users, and estimated downtime cost. Returns a score out of 100 and an impact level.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>BusinessImpactScorer</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var BusinessImpactScorer = Class.create();
+BusinessImpactScorer.prototype = {
+    initialize: function() {},
+
+    calculate: function(criticality, usersAffected, downtimeCost) {
+        var c = Number(criticality);
+        var u = Number(usersAffected);
+        var d = Number(downtimeCost);
+
+        if (!isFinite(c) || c < 1 || c > 4 ||
+            !isFinite(u) || u < 0 ||
+            !isFinite(d) || d < 0) {
+            throw new Error('Invalid business impact inputs');
+        }
+
+        // Criticality: 1 = most critical, 4 = least critical
+        var criticalityPoints = {
+            1: 40,
+            2: 30,
+            3: 20,
+            4: 10
+        }[c];
+
+        if (criticalityPoints === undefined) {
+            throw new Error('Criticality must be an integer from 1 to 4');
+        }
+
+        // Users affected: maximum 30 points
+        var userPoints = u >= 1000 ? 30 :
+                         u >= 500 ? 25 :
+                         u >= 100 ? 20 :
+                         u >= 25 ? 10 : 0;
+
+        // Estimated downtime cost: maximum 30 points
+        var costPoints = d >= 100000 ? 30 :
+                         d >= 50000 ? 25 :
+                         d >= 10000 ? 20 :
+                         d >= 1000 ? 10 : 0;
+
+        var score = criticalityPoints + userPoints + costPoints;
+
+        var level = score >= 80 ? 'Critical' :
+                    score >= 60 ? 'High' :
+                    score >= 40 ? 'Medium' : 'Low';
+
+        return {
+            score: score,
+            level: level
+        };
+    },
+
+    type: 'BusinessImpactScorer'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 07:37:30</sys_created_on>
+        <sys_id>20663c78935013101293fd18dd03d60d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BusinessImpactScorer</sys_name>
+        <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+        <sys_update_name>sys_script_include_20663c78935013101293fd18dd03d60d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 07:37:30</sys_updated_on>
+    </sys_script_include>
+</record_update>

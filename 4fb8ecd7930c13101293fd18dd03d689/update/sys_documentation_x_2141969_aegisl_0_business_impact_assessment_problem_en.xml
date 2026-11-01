@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="problem" label="Problem" language="en" table="x_2141969_aegisl_0_business_impact_assessment">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>problem</element>
+            <help/>
+            <hint/>
+            <label>Problem</label>
+            <language>en</language>
+            <name>x_2141969_aegisl_0_business_impact_assessment</name>
+            <plural/>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-30 07:10:01</sys_created_on>
+            <sys_mod_count>3</sys_mod_count>
+            <sys_name>Problem</sys_name>
+            <sys_package display_value="AegisLoop" source="x_2141969_aegisl_0">4fb8ecd7930c13101293fd18dd03d689</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AegisLoop">4fb8ecd7930c13101293fd18dd03d689</sys_scope>
+            <sys_update_name>sys_documentation_x_2141969_aegisl_0_business_impact_assessment_problem_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-30 07:10:02</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>
