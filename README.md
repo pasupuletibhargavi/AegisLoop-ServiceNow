@@ -118,3 +118,11 @@ The latest execution completed successfully, but the available execution-details
 - Improved Problem prioritization based on business impact
 - Production-oriented monitoring, auditability, and exception handling
 - Broader automated regression testing
+## AegisLoop v1.2 Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Test Evidence](docs/TEST_EVIDENCE.md)
+- [Release Notes](docs/RELEASE_NOTES.md)
+- [Completion Checklist](docs/COMPLETION_CHECKLIST.md)
+
+**Release status:** Functionally tested in one ServiceNow PDI. Cross-instance deployment remains untested, and 12 dashboard widget deletion changes are intentionally uncommitted pending review.
